@@ -1,6 +1,6 @@
 ---
 title: "ŠK Končar osvojio dvostruku krunu: prvaci 3.A i 5.A lige"
-description: Obje ekipe ŠK Končar osvojile su naslove prvaka u ligama Šahovskog saveza Zagrebačke županije za 2026. godinu. Prva ekipa bez poraza je osvojila 3.A ligu, a druga ekipa, predvođena klupskim kadetima i juniorkom, bila je najbolja u seniorskoj 5.A ligi.
+description: Obje ekipe ŠK Končar osvojile su naslove prvaka u ligama Hrvatskog šahovskog saveza za 2026. godinu. Prva ekipa bez poraza je osvojila 3.A ligu, a druga ekipa, predvođena klupskim kadetima i juniorkom, bila je najbolja u seniorskoj 5.A ligi.
 author: Bruno Erenda
 date: 2026-11-15T00:00:00.000Z
 tags:
@@ -12,7 +12,7 @@ featuredImg: /img/koncar-dvostruki-prvak-2026.webp
 altFeaturedImg: Igrači ŠK Končar s medaljama i peharom za osvojeno prvo mjesto
 ---
 
-Šahovski klub Končar završio je jednu od najuspješnijih sezona u novijoj povijesti. U ligama Šahovskog saveza Zagrebačke županije (regija Centar), koje su se igrale od ožujka do listopada 2026., **obje ekipe kluba osvojile su naslove prvaka**. Prva ekipa bila je najbolja u 3.A ligi, a druga u seniorskoj 5.A ligi.
+Šahovski klub Končar završio je jednu od najuspješnijih sezona u novijoj povijesti. U ligama Hrvatskog šahovskog saveza (regija Centar), koje su se igrale od ožujka do listopada 2026., **obje ekipe kluba osvojile su naslove prvaka**. Prva ekipa bila je najbolja u 3.A ligi, a druga u seniorskoj 5.A ligi.
 
 ---
 
