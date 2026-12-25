@@ -84,7 +84,7 @@ collections:
           - { name: iban, label: IBAN, widget: string, pattern: ['^HR[0-9]{19}$', 'HR i 19 znamenki, bez razmaka'] }
           - { name: facebook, label: Facebook, widget: string }
           - { name: instagram, label: Instagram, widget: string }
-          - { name: prijave, label: Redak o prijavama na naslovnici, widget: string }
+          - { name: prijave, label: Prijave u Školu šaha, widget: string, hint: 'Redak na naslovnici, npr. Za sezonu 2026./2027.' }
           - name: clanovi
             label: Broj članova
             widget: object

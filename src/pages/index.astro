@@ -1,80 +1,49 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Members from '../components/Members.astro';
+import Photo from '../components/Photo.astro';
 import PostBoard from '../components/PostBoard.astro';
 import hero from '../assets/site/hero.webp';
-import kids from '../assets/blog/ljetni-turnir-2023.webp';
-import adults from '../assets/blog/mec-treca-liga.webp';
 import { getPosts, isLogo } from '../lib/blog';
-import { enrolment, site, training } from '../lib/site';
+import { site } from '../lib/site';
 
 const featured = (await getPosts()).filter((post) => post.data.featured && !isLogo(post)).slice(0, 5);
 
-const programs = [
-  {
-    title: 'Treninzi za djecu',
-    href: '/treninzi-za-djecu/',
-    ...training.kids,
-    note: enrolment,
-    photo: kids,
-    alt: 'Tridesetak polaznika Škole šaha u klupskim prostorijama, ispred ormara s peharima',
-    position: '50% 62%',
-  },
-  {
-    title: 'Treninzi za odrasle',
-    href: '/treninzi-za-odrasle/',
-    ...training.adults,
-    note: undefined,
-    photo: adults,
-    alt: 'Partije u klupskim prostorijama: igrači sjede za dugim stolom s pločama',
-    position: '50% 66%',
-  },
-];
-const programSizes = '(min-width: 78em) 576px, (min-width: 34em) 48vw, calc(100vw - 2.5rem)';
-
+const absolute = (path: string) => new URL(path, Astro.site).href;
 const club = {
   '@type': 'SportsClub',
-  '@id': new URL('/#klub', Astro.site).href,
+  '@id': absolute('/#klub'),
   name: site.name,
-  alternateName: site.shortName,
-  url: Astro.site!.href,
-  logo: new URL('/icons/icon-512.png', Astro.site).href,
-  image: new URL('/og.jpg', Astro.site).href,
+  alternateName: 'ŠK Končar',
+  url: absolute('/'),
+  logo: absolute('/icons/icon-512.png'),
+  image: absolute('/og.jpg'),
   description: site.description,
   foundingDate: '1945',
   sport: 'Chess',
   email: site.email,
-  telephone: site.phone.international,
+  telephone: site.tel,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.address.street,
-    postalCode: site.address.postalCode,
-    addressLocality: site.address.city,
+    streetAddress: site.ulica,
+    postalCode: site.postanskiBroj,
+    addressLocality: site.grad,
     addressCountry: 'HR',
   },
-  sameAs: site.social.map(({ href }) => href),
+  sameAs: Object.values(site.social),
 };
 ---
 
 <Base
   title="Šah klub Končar | Šahovski klub u Zagrebu"
   description={site.description}
-  jsonLd={[club, { '@type': 'WebSite', name: site.name, url: Astro.site!.href, inLanguage: 'hr' }]}
+  jsonLd={[club, { '@type': 'WebSite', name: site.name, url: absolute('/'), inLanguage: 'hr' }]}
 >
-  <section class="hero" aria-labelledby="naslov">
-    <Image
-      src={hero}
-      alt=""
-      layout="none"
-      widths={[640, 960, 1280, 1920]}
-      sizes="(min-width: 90em) 1440px, (min-width: 48em) 100vw, 150vw"
-      quality={80}
-      priority
-    />
+  <section class="hero">
+    <Photo src={hero} sizes="(min-width: 90em) 1440px, 100vw" quality={75} priority />
     <div class="wrap">
-      <h1 id="naslov">Šah klub <span>Končar</span></h1>
-      <p>
+      <h1>Šah klub <span>Končar</span></h1>
+      <p class="lead">
         Šahovski klub u Zagrebu s tradicijom dugom više od 80 godina. Mjesto gdje se igra i trenira šah. Započni svoje
         šahovsko putovanje!
       </p>
@@ -82,9 +51,9 @@ const club = {
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="aktivnosti">
-    <div class="halves intro">
-      <h2 id="aktivnosti">Aktivnosti u klubu</h2>
+  <section class="wrap section halves first">
+    <div>
+      <h2>Aktivnosti u klubu</h2>
       <p class="lead">
         Kod nas možeš pronaći treninge za djecu i odrasle, <a href="/blog/zimski-turnir-skole-saha/">dječje turnire</a>,{' '}
         <a href="/blog/sahovski-turniri-za-rekreativne-igrace/">turnire za rekreativne igrače</a> i turnire za
@@ -92,42 +61,24 @@ const club = {
         pronaći ćeš svoje mjesto.
       </p>
     </div>
-
-    <div class="programs">
-      {
-        programs.map(({ title, href, days, price, note, photo, alt, position }) => (
-          <article class="move">
-            <Image
-              src={photo}
-              alt={alt}
-              layout="none"
-              widths={[400, 640, 800, 1000, 1200].filter((w) => w <= photo.width)}
-              sizes={programSizes}
-              quality={72}
-              style={`object-position: ${position}`}
-            />
-            <div class="field">
-              <h3><a href={href}>{title}</a></h3>
-              <div class="facts">
-                <p>{days}</p>
-                <p>{price}</p>
-                {note && <p>{note}</p>}
-              </div>
-            </div>
-          </article>
-        ))
-      }
+    <div>
+      <h2>Raspored aktivnosti</h2>
+      <ul class="schedule" role="list">
+        <li><a href="/treninzi-za-djecu/">Treninzi za djecu</a> {site.djeca.dani}</li>
+        <li><a href="/treninzi-za-odrasle/">Treninzi za odrasle</a> {site.odrasli.dani}</li>
+        <li><a href="/kontakt/">Prijave u Školu šaha</a> {site.prijave}</li>
+      </ul>
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="clanovi">
-    <h2 id="clanovi" class="heading">Naši članovi u brojkama</h2>
+  <section class="wrap section">
+    <h2 class="heading">Naši članovi u brojkama</h2>
     <Members />
   </section>
 
-  <section class="section wrap" aria-labelledby="blog">
-    <div class="heading blog-head">
-      <h2 id="blog">Izdvojeno s našeg bloga</h2>
+  <section class="wrap section">
+    <div class="heading">
+      <h2>Izdvojeno s našeg bloga</h2>
       <a href="/blog/">Svi članci</a>
     </div>
     <PostBoard posts={featured} lead heading="h3" />
@@ -153,14 +104,15 @@ const club = {
   .hero {
     position: relative;
     display: grid;
+    align-items: center;
     background: var(--black);
     overflow: hidden;
   }
 
-  .hero > img {
+  /* On phones the knight stands under the text, pulled in from the right side of the photo. */
+  .hero > :global(picture > img) {
     position: absolute;
     bottom: 0;
-    /* The knight stands right of the centre of the photo. On phones it is pulled in under the text. */
     left: 50%;
     width: max(150vw, 34rem);
     max-width: none;
@@ -169,126 +121,73 @@ const club = {
 
   .hero .wrap {
     position: relative;
-    padding-block: clamp(2.5rem, 1rem + 6vw, 7rem) clamp(17rem, 78vw, 26rem);
+    padding-block: 2.5rem clamp(17rem, 78vw, 26rem);
   }
 
   .hero h1 {
-    font-size: min(clamp(3.5rem, 2.2rem + 5.6vw, 7rem), 18vw);
-    line-height: 0.98;
+    font-size: min(var(--display), 17vw);
+    line-height: 1.02;
   }
 
-  .hero h1 span {
+  .hero span {
     display: block;
     color: var(--blue);
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
   }
 
-  .hero p {
+  .hero .lead {
     max-width: 26rem;
-    margin-block: 1.5rem 2rem;
-    color: #dcdcdc;
-    font-size: var(--size-lead);
-    line-height: 1.5;
+    margin-block: 1.5rem;
+    color: var(--strong);
   }
 
   @media (min-width: 48em) {
     .hero {
       min-height: min(44rem, 62vw);
-      align-items: center;
     }
 
-    .hero > img {
+    /* On screens wider than the photo its sides fade into the black background. */
+    .hero > :global(picture > img) {
+      --fade: clamp(0px, 50vw - 45rem, 14rem);
       width: 100%;
       height: 100%;
       max-width: 90rem;
       transform: translateX(-50%);
       object-fit: cover;
       object-position: 50% 100%;
-      /* On screens wider than the photo its sides fade into the black background. */
-      --fade: clamp(0px, 50vw - 45rem, 14rem);
       mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
     }
 
     .hero .wrap {
-      padding-block: 4rem 6rem;
+      padding-block: 2.5rem;
     }
   }
 
   /* Keeps the text clear of the knight. */
   @media (min-width: 48em) and (max-width: 59.99em) {
-    .hero p {
+    .hero .lead {
       max-width: 21rem;
     }
   }
 
-  .intro {
-    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  .first {
+    padding-top: var(--space);
   }
 
-  .heading {
-    margin-bottom: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  .halves h2 {
+    margin-bottom: 1rem;
   }
 
-  .programs article {
+  .schedule {
     display: grid;
+    gap: 0.5rem;
   }
 
-  .programs img {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-
-  .programs .field {
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .programs h3 {
-    font-size: var(--size-h2);
-    font-weight: 400;
-    line-height: 1.05;
-  }
-
-  .programs h3 a {
-    text-decoration: underline;
-    text-decoration-color: var(--blue);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
-  }
-
-  @media (hover: hover) {
-    .programs .move:hover h3 a {
-      text-decoration-color: currentColor;
-    }
-  }
-
-  .facts p + p {
-    margin-top: 0.25rem;
-  }
-
-  .facts {
-    font-size: var(--size-lead);
-    line-height: 1.4;
-  }
-
-  @media (min-width: 34em) {
-    .programs article {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .programs article:nth-child(even) img {
-      order: 1;
-    }
-  }
-
-  .blog-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
+  .schedule a {
+    display: block;
+    padding-top: 0.75rem;
+    width: fit-content;
+    font-size: var(--medium);
   }
 </style>

@@ -1,10 +1,13 @@
 ---
-import { members } from '../lib/site';
+import { site } from '../lib/site';
+
+const { kadeti, natjecatelji, rekreativci, ukupno } = site.clanovi;
+const members = { kadeta: kadeti, natjecatelja: natjecatelji, rekreativaca: rekreativci, 'članova ukupno': ukupno };
 ---
 
 <ul role="list">
   {
-    members.map(({ value, label }) => (
+    Object.entries(members).map(([label, value]) => (
       <li class="field">
         <span class="number" data-roll>{value}+</span> <span>{label}</span>
       </li>
@@ -15,155 +18,94 @@ import { members } from '../lib/site';
 <script>
   /* The digits roll into place like a counter when they come into view. The page always contains the final number:
      without JavaScript, or with reduced motion switched on, it simply stands there. */
-  const numbers = document.querySelectorAll<HTMLElement>('[data-roll]');
-  const step = 1.2; // em, the height of one digit in a reel
+  const animations = new Map<Element, Animation[]>();
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+        observer.unobserve(target);
+        animations.get(target)?.forEach((animation) => animation.play());
+      }),
+    { threshold: 0.6 },
+  );
 
-  function prepare(element: HTMLElement) {
-    const text = element.textContent!.trim();
-    const reels: { strip: HTMLElement; digit: number }[] = [];
-    const range = document.createRange();
-    const node = element.firstChild!;
-    const widths = [...text].map((_, index) => {
-      range.setStart(node, index);
-      range.setEnd(node, index + 1);
-      return range.getBoundingClientRect().width;
-    });
-
-    const spoken = document.createElement('span');
-    spoken.className = 'visually-hidden';
-    spoken.textContent = text;
-    const shown = document.createElement('span');
-    shown.ariaHidden = 'true';
-    shown.className = 'reels';
-
-    [...text].forEach((character, index) => {
+  function prepare(number: Element) {
+    const text = number.textContent!;
+    number.innerHTML = `<span class="visually-hidden">${text}</span>`;
+    const reels = [...text].map((character, index) => {
       const cell = document.createElement('span');
-      cell.style.width = `${widths[index]}px`;
-      if (/\d/.test(character)) {
-        const strip = document.createElement('span');
-        // Each reel turns once more than the one before it, so the last digit settles last.
-        const digit = index * 10 + Number(character);
-        for (let n = 0; n <= digit; n++) {
-          const line = document.createElement('span');
-          line.textContent = String(n % 10);
-          strip.append(line);
-        }
-        cell.append(strip);
-        reels.push({ strip, digit });
-      } else {
-        cell.textContent = character;
-      }
-      shown.append(cell);
-    });
-    element.replaceChildren(spoken, shown);
-
-    return async () => {
-      await Promise.allSettled(
-        reels.map(
-          ({ strip, digit }, index) =>
-            strip.animate([{ transform: 'none' }, { transform: `translateY(${-digit * step}em)` }], {
-              duration: 1000 + index * 350,
-              easing: 'cubic-bezier(0.15, 0.75, 0.15, 1)',
-              fill: 'forwards',
-            }).finished,
-        ),
+      const strip = document.createElement('span');
+      cell.ariaHidden = 'true';
+      cell.append(strip);
+      number.append(cell);
+      // Each reel turns once more than the one before it, so the last digit settles last. The plus sign stands still.
+      const steps = character === '+' ? 0 : index * 10 + Number(character);
+      strip.textContent = steps || character === '0' ? Array.from({ length: steps + 1 }, (_, n) => n % 10).join('\n') : character;
+      const roll = strip.animate(
+        { transform: ['none', `translateY(${(-100 * steps) / (steps + 1)}%)`] },
+        { duration: 1000 + index * 350, easing: 'cubic-bezier(0.15, 0.75, 0.15, 1)', fill: 'both' },
       );
-      element.textContent = text;
-    };
-  }
-
-  function start() {
-    const rolls = new Map<Element, () => void>();
-    numbers.forEach((element) => rolls.set(element, prepare(element)));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          observer.unobserve(entry.target);
-          rolls.get(entry.target)?.();
-        }
-      },
-      { threshold: 0.6 },
-    );
-    numbers.forEach((element) => observer.observe(element));
-  }
-
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
-    // Wait for the font, because the reels take their widths from the real digits.
-    // A page prepared in the background waits until it is shown.
-    document.fonts.ready.then(() => {
-      if ((document as Document & { prerendering?: boolean }).prerendering)
-        document.addEventListener('prerenderingchange', start, { once: true });
-      else start();
+      roll.pause();
+      return roll;
     });
+    animations.set(number, reels);
+    observer.observe(number);
+  }
+
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('[data-roll]').forEach(prepare);
   }
 </script>
 
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .field {
-    justify-content: space-between;
-    aspect-ratio: 1;
-    container-type: inline-size;
-    color: var(--text);
-    font: 400 clamp(1.125rem, 1rem + 0.5vw, 1.375rem) / 1.2 var(--condensed);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   /* 2 × 2 on phones, 4 × 1 on wider screens: neighbours always differ. The total is the blue square. */
+  li {
+    aspect-ratio: 1;
+    container-type: inline-size;
+    line-height: 1.2;
+  }
+
   li:is(:nth-child(2), :nth-child(3)) {
     background: var(--black);
   }
 
-  li:last-child {
+  .number {
+    color: var(--blue);
+    font-size: 37cqi;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  li:last-child,
+  li:last-child .number {
     background: var(--blue);
     color: var(--black);
   }
 
-  .number {
-    display: block;
-    margin-left: -0.03em;
-    color: var(--blue);
-    font-size: 4.5rem;
-    font-size: 42cqi;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-  }
-
-  li:last-child .number {
-    color: inherit;
-  }
-
-  .number :global(.reels) {
-    display: flex;
-  }
-
-  .number :global(.reels > span) {
+  .number :global([aria-hidden]) {
+    display: inline-block;
     height: 1.2em;
     overflow: clip;
-    overflow-clip-margin: 0;
+    vertical-align: top;
   }
 
-  .number :global(.reels > span > span),
-  .number :global(.reels > span > span > span) {
+  .number :global([aria-hidden] span) {
     display: block;
+    white-space: pre;
   }
 
   @media (min-width: 48em) {
     ul {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, 1fr);
     }
 
     li:nth-child(3) {
       background: var(--raised);
-    }
-
-    li:nth-child(2) {
-      background: var(--black);
     }
   }
 </style>

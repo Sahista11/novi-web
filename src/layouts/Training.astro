@@ -1,87 +1,187 @@
 ---
 import Base from './Base.astro';
-import PageTitle from '../components/PageTitle.astro';
-import TrainingInfo from '../components/TrainingInfo.astro';
+import { site, type Program } from '../lib/site';
 
 interface Props {
   title: string;
+  heading: string;
   lead: string;
-  metaTitle: string;
   description: string;
-  schedule: { day: string; time: string; group: string }[];
-  fees: { label: string; price: string }[];
+  program: Program;
 }
 
-const { title, lead, metaTitle, description, schedule, fees } = Astro.props;
+const { program, ...page } = Astro.props;
+const { termini, clanarine } = program;
+const groups = termini.some(({ grupa }) => grupa);
 ---
 
-<Base title={metaTitle} description={description}>
-  <div class="wrap">
-    <PageTitle title={title} lead={lead} />
-    <div class="layout">
-      <div class="text"><slot /></div>
-      <TrainingInfo schedule={schedule} fees={fees} />
+<Base {...page}>
+  <div class="wrap section layout">
+    <div class="prose">
+      <slot />
+      <h2>Naši treneri</h2>
+      <p>
+        Svi naši treneri završili su edukaciju za šahovske instruktore pri Hrvatskoj olimpijskoj akademiji. Imaju bogato
+        igračko iskustvo na nacionalnoj i međunarodnoj razini te višegodišnje iskustvo u podučavanju mladih šahu.
+      </p>
     </div>
-    <section class="section faq" aria-labelledby="pitanja">
-      <h2 id="pitanja">Često postavljena pitanja</h2>
-      <slot name="faq" />
-    </section>
+
+    <aside class="field dark" aria-label="Termini, mjesto i članarina">
+      <div>
+        <h2>Termini</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Dan</th><th scope="col">Vrijeme</th>{groups && <th scope="col">Grupa</th>}</tr>
+          </thead>
+          <tbody>
+            {
+              termini.map(({ dan, vrijeme, grupa }, index) => (
+                <tr>
+                  <td>
+                    <span class:list={{ 'visually-hidden': termini[index - 1]?.dan === dan }}>{dan}</span>
+                  </td>
+                  <td>{vrijeme}</td>
+                  {groups && <td>{grupa}</td>}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Mjesto</h2>
+        <p>{site.address}. <a href={site.mapUrl}>Prikaži na karti</a></p>
+        <h2>Mjesečna članarina</h2>
+        {clanarine.map(({ naziv, iznos }) => <p class="fee">{naziv} <strong>{iznos} €</strong></p>)}
+        <p>Uplaćuje se na račun kluba, IBAN {site.iban}.</p>
+        <a class="button" href="/kontakt/">Prijava na trening</a>
+        <p class="small">Molimo najavu prije prvog dolaska.</p>
+      </div>
+    </aside>
   </div>
+
+  <section class="wrap section">
+    <h2 class="heading">Često postavljena pitanja</h2>
+    <slot name="faq" />
+  </section>
 </Base>
 
 <style>
   .layout {
     display: grid;
-    gap: 3.5rem 4rem;
+    gap: 2.5rem 4rem;
     align-items: start;
   }
 
-  .text {
-    max-width: var(--measure);
+  aside h2 {
+    margin-bottom: 0.5rem;
+    font-size: var(--medium);
   }
 
-  .text :global(section + section),
-  .text :global(figure),
-  .text :global(figure + section) {
-    margin-top: 3.25rem;
+  aside p + h2 {
+    margin-top: 1.5rem;
   }
 
-  .text :global(h2) {
-    margin-bottom: 1rem;
+  @media (min-width: 22rem) {
+    td:not(:nth-child(3)) {
+      white-space: nowrap;
+    }
   }
 
-  .text :global(p + ul) {
-    margin-top: 0.75rem;
+  .fee {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.25rem;
   }
 
-  .text :global(ul) {
-    padding-left: 1.25rem;
+  .fee + p:not(.fee) {
+    margin-top: 0.5rem;
   }
 
-  .text :global(li + li) {
-    margin-top: 0.375rem;
+  .button {
+    margin-block: 1.5rem 0.75rem;
   }
 
-  .text :global(li::marker) {
-    color: var(--blue);
-  }
-
-  .faq h2 {
-    margin-bottom: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  /* Tablets: the timetable on the left, everything else beside it. */
+  @media (min-width: 44em) and (max-width: 65.99em) {
+    aside {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
   }
 
   /* Phones and tablets read first what the training is like, then when and where. Side by side only from here. */
   @media (min-width: 66em) {
     .layout {
-      grid-template-columns: minmax(0, 1fr) 27rem;
+      grid-template-columns: 1fr 27rem;
     }
   }
 
   /* The timetable stays in view while the text scrolls, if the window is tall enough to show all of it. */
   @media (min-width: 66em) and (min-height: 54rem) {
-    .layout > :global(aside) {
+    aside {
       position: sticky;
       top: 1.5rem;
+    }
+  }
+</style>
+
+<style is:global>
+  details {
+    margin-bottom: 0.25rem;
+    background: var(--raised);
+  }
+
+  /* The open one turns black, which also gives blue links in the answer enough contrast. */
+  details[open] {
+    background: var(--black);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem var(--pad);
+    color: var(--strong);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    color: var(--blue);
+    font-size: var(--medium);
+    line-height: 1;
+  }
+
+  [open] summary::after {
+    content: '−';
+  }
+
+  details p {
+    max-width: 48rem;
+    padding: 0 var(--pad) 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: 200ms ease-out allow-discrete;
+      transition-property: height, content-visibility;
+    }
+
+    [open]::details-content {
+      height: auto;
     }
   }
 </style>

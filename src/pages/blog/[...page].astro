@@ -1,12 +1,11 @@
 ---
 import type { GetStaticPaths, Page } from 'astro';
 import Base from '../../layouts/Base.astro';
-import PageTitle from '../../components/PageTitle.astro';
 import PostBoard from '../../components/PostBoard.astro';
-import { getPosts, POSTS_PER_PAGE, type Post } from '../../lib/blog';
+import { getPosts, type Post } from '../../lib/blog';
 
-export const getStaticPaths = (async ({ paginate }) =>
-  paginate(await getPosts(), { pageSize: POSTS_PER_PAGE })) satisfies GetStaticPaths;
+// One large post and six small ones fill the board exactly.
+export const getStaticPaths = (async ({ paginate }) => paginate(await getPosts(), { pageSize: 7 })) satisfies GetStaticPaths;
 
 const { page } = Astro.props as { page: Page<Post> };
 const pageUrl = (n: number) => (n === 1 ? '/blog/' : `/blog/${n}/`);
@@ -16,9 +15,10 @@ const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
 <Base
   title={`Blog${suffix}`}
   description={`Novosti iz Šah kluba Končar: rezultati liga i prvenstava, turniri i aktivnosti u klubu${suffix}.`}
+  heading="Blog"
+  lead="Rezultati liga i prvenstava, turniri i novosti iz kluba."
 >
-  <div class="wrap page">
-    <PageTitle title="Blog" lead="Rezultati liga i prvenstava, turniri i novosti iz kluba." />
+  <div class="wrap section">
     <PostBoard posts={page.data} lead priority />
 
     <nav aria-label="Stranice bloga">
@@ -40,18 +40,11 @@ const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
 </Base>
 
 <style>
-  .page {
-    padding-bottom: var(--space-section);
-  }
-
-  nav {
-    margin-top: 2.5rem;
-  }
-
   ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
+    margin-top: 2.5rem;
   }
 
   a {
@@ -60,19 +53,13 @@ const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
     min-width: 3rem;
     min-height: 3rem;
     padding-inline: 0.75rem;
-    font: 500 1.25rem / 1 var(--condensed);
     color: var(--text);
+    font-weight: 500;
     text-decoration: none;
   }
 
   a[aria-current] {
     background: var(--blue);
     color: var(--black);
-  }
-
-  @media (hover: hover) {
-    a:not([aria-current]):hover {
-      background: var(--raised);
-    }
   }
 </style>

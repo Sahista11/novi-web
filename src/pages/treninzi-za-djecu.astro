@@ -1,101 +1,77 @@
 ---
-import { Image } from 'astro:assets';
 import Training from '../layouts/Training.astro';
-import Faq from '../components/Faq.astro';
-import { training } from '../lib/site';
+import Photo from '../components/Photo.astro';
+import { site } from '../lib/site';
 import tournament from '../assets/blog/zimski-turnir-2023.webp';
 ---
 
 <Training
-  title="Šahovski treninzi za djecu"
+  heading="Šahovski treninzi za djecu"
   lead="Škola šaha za djecu od 6 godina, u malim grupama i sa stručnim trenerima."
-  metaTitle="Škola šaha i treninzi za djecu u Zagrebu"
+  title="Škola šaha i treninzi za djecu u Zagrebu"
   description="Škola šaha za djecu od 6 godina u Zagrebu. Učenje kroz igru, grupe do dvanaestero djece i stručni treneri. Pogledajte termine i članarinu."
-  {...training.kids}
+  program={site.djeca}
 >
-  <section aria-labelledby="zasto">
-    <h2 id="zasto">Zašto trenirati šah?</h2>
-    <p>
-      Šah je igra i zato idealan oblik učenja za djecu. Osim šahovskog znanja, djeca stječu cijeli niz sposobnosti i
-      vještina koje će im pomoći u daljnjem rastu i razvoju. Kroz šah:
-    </p>
-    <ul>
-      <li>razvijaju matematičke i jezične vještine</li>
-      <li>potiču svoju kreativnost i maštovitost</li>
-      <li>unapređuju planiranje i vizualizaciju</li>
-      <li>vježbaju samostalno donošenje odluka</li>
-      <li>stvaraju radne navike</li>
-      <li>kontroliraju pažnju i unapređuju koncentraciju</li>
-      <li>razvijaju kritičko mišljenje</li>
-      <li>usvajaju načela fair playa</li>
-      <li>shvaćaju da je uspjeh plod uloženog rada</li>
-    </ul>
-  </section>
+  <h2>Zašto trenirati šah?</h2>
+  <p>
+    Šah je igra i zato idealan oblik učenja za djecu. Osim šahovskog znanja, djeca stječu cijeli niz sposobnosti i
+    vještina koje će im pomoći u daljnjem rastu i razvoju. Kroz šah:
+  </p>
+  <ul>
+    <li>razvijaju matematičke i jezične vještine</li>
+    <li>potiču svoju kreativnost i maštovitost</li>
+    <li>unapređuju planiranje i vizualizaciju</li>
+    <li>vježbaju samostalno donošenje odluka</li>
+    <li>stvaraju radne navike</li>
+    <li>kontroliraju pažnju i unapređuju koncentraciju</li>
+    <li>razvijaju kritičko mišljenje</li>
+    <li>usvajaju načela fair playa</li>
+    <li>shvaćaju da je uspjeh plod uloženog rada</li>
+  </ul>
 
-  <section aria-labelledby="nacin-rada">
-    <h2 id="nacin-rada">Način rada</h2>
-    <p>
-      Treninzi se temelje na učenju šaha kroz igru i na didaktičkom pristupu. Održavaju se u klupskim prostorijama, u
-      malim grupama do dvanaestero djece. Svakom se malom članu posvećujemo individualno, s ciljem što većeg zadovoljstva
-      i napretka. Koristimo svjetski priznate šahovske početnice i službene priručnike Svjetske šahovske federacije (FIDE).
-    </p>
-  </section>
+  <h2>Način rada</h2>
+  <p>
+    Treninzi se temelje na učenju šaha kroz igru i na didaktičkom pristupu. Održavaju se u klupskim prostorijama, u
+    malim grupama do dvanaestero djece. Svakom se malom članu posvećujemo individualno, s ciljem što većeg zadovoljstva
+    i napretka. Koristimo svjetski priznate šahovske početnice i službene priručnike Svjetske šahovske federacije (FIDE).
+  </p>
 
   <figure>
-    <Image
+    <Photo
       src={tournament}
       alt="Polaznici Škole šaha s trenerima u klupskim prostorijama, ispred ormara s peharima"
-      layout="none"
-      widths={[400, 640, 885]}
-      sizes="(min-width: 41em) 608px, calc(100vw - 2.5rem)"
-      quality={74}
+      sizes="42rem"
     />
     <figcaption>Zimski turnir Škole šaha 2023.</figcaption>
   </figure>
 
-  <section aria-labelledby="treneri">
-    <h2 id="treneri">Naši treneri</h2>
-    <p>
-      Svi naši treneri završili su edukaciju za šahovske instruktore pri Hrvatskoj olimpijskoj akademiji. Imaju bogato igračko
-      iskustvo na nacionalnoj i međunarodnoj razini te višegodišnje iskustvo u podučavanju mladih šahu.
-    </p>
-  </section>
-
   <Fragment slot="faq">
-    <Faq question="Kako izgledaju treninzi?">
+    <details>
+      <summary>Kako izgledaju treninzi?</summary>
       <p>
         Trening ima dva dijela. U prvom obrađujemo temu dana, na primjer matiranje damom, pravilo šestog reda ili analizu
         partija. U drugom dijelu, zadnjih 15 do 20 minuta, djeca međusobno igraju slobodne partije, a trener im daje
         povratne informacije o tome kako unaprijediti šahovsko razmišljanje, shvaćanje koncepata i igru općenito.
       </p>
-    </Faq>
-    <Faq question="Koja je minimalna dob za pohađanje treninga?">
+    </details>
+    <details>
+      <summary>Koja je minimalna dob za pohađanje treninga?</summary>
       <p>Djeca koja polaze naše treninge moraju imati najmanje 6 godina.</p>
-    </Faq>
-    <Faq question="Je li nužno šahovsko predznanje?">
+    </details>
+    <details>
+      <summary>Je li nužno šahovsko predznanje?</summary>
       <p>
         U pravilu nije. Ako se dijete grupi priključuje naknadno, poželjno je da zna kako se figure kreću kako bi lakše
         pratilo trening. To može naučiti na <a href="https://lichess.org/learn#/">besplatnoj platformi otvorenog koda
         Lichess</a>.
       </p>
-    </Faq>
-    <Faq question="Što je uključeno u članarinu?">
+    </details>
+    <details>
+      <summary>Što je uključeno u članarinu?</summary>
       <p>
         U cijenu mjesečne klupske članarine uključene su sve aktivnosti u klubu i, za sve natjecatelje, godišnja
         registracija pri Hrvatskom šahovskom savezu.
       </p>
-    </Faq>
+    </details>
   </Fragment>
 </Training>
-
-<style>
-  img {
-    width: 100%;
-  }
-
-  figcaption {
-    margin-top: 0.75rem;
-    color: var(--muted);
-    font-size: 1rem;
-  }
-</style>

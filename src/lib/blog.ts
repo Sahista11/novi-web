@@ -2,29 +2,17 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
-/** One large post and six small ones fill the board exactly. */
-export const POSTS_PER_PAGE = 7;
+export const getPosts = async () =>
+  (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
 
-export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog');
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
-}
+export const getAuthor = async (post: Post) => (await getEntry(post.data.author))!.data;
+
+export const postUrl = (post: Post) => `/blog/${post.id}/`;
 
 /** Keeps an ordinal and its noun on one line: "2. ligi", "3.A lige". */
 export const tidyTitle = (post: Post) => post.data.title.replace(/(\d\.[A-Za-z]?) (?=\p{L}{2})/gu, '$1\u00a0');
 
-export const postUrl = (post: Post) => `/blog/${post.id}/`;
+export const isoDate = (post: Post) => post.data.date.toISOString().slice(0, 10);
 
-export async function getAuthor(post: Post) {
-  const author = await getEntry(post.data.author);
-  if (!author) throw new Error(`Nepoznat autor u članku ${post.id}`);
-  return author.data;
-}
-
-const longDate = new Intl.DateTimeFormat('hr-HR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-
-export const formatDate = (date: Date) => longDate.format(date);
-export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
-
-/** Logotipi su SVG: ne režu se nego se prikazuju cijeli. */
+/** Logos are SVG. They are shown whole, never cropped. */
 export const isLogo = (post: Post) => post.data.image.format === 'svg';

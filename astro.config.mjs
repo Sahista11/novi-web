@@ -7,43 +7,17 @@ export default defineConfig({
   trailingSlash: 'always',
   // The whole stylesheet is a few KB, so it ships inside the HTML and nothing blocks the first paint.
   build: { inlineStylesheets: 'always' },
-  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  experimental: {
-    // Chromium browsers prerender the hovered link, so the next page opens instantly.
-    clientPrerender: true,
-  },
-  image: { layout: 'constrained', responsiveStyles: true },
-  // Own subsets of Fira (Latin + Croatian letters): one small file per weight, no request to Google.
+  image: { layout: 'constrained', breakpoints: [400, 800, 1200] },
+  // One variable file with Latin and Croatian letters covers every weight. No request to Google.
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Fira Sans',
-      cssVariable: '--font-fira',
+      name: 'Schibsted Grotesk',
+      cssVariable: '--font',
       fallbacks: ['Arial', 'sans-serif'],
-      options: {
-        variants: [
-          { weight: 400, style: 'normal', src: ['./src/assets/fonts/fira-sans-400.woff2'] },
-          { weight: 600, style: 'normal', src: ['./src/assets/fonts/fira-sans-600.woff2'] },
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Fira Sans Condensed',
-      cssVariable: '--font-fira-condensed',
-      fallbacks: ['Arial Narrow', 'Arial', 'sans-serif'],
-      options: {
-        variants: [
-          { weight: 400, style: 'normal', src: ['./src/assets/fonts/fira-sans-condensed-400.woff2'] },
-          { weight: 500, style: 'normal', src: ['./src/assets/fonts/fira-sans-condensed-500.woff2'] },
-        ],
-      },
+      options: { variants: [{ weight: '400 700', src: ['./src/assets/fonts/schibsted-grotesk.woff2'] }] },
     },
   ],
-  integrations: [
-    sitemap({ filter: (page) => !/\/(hvala|admin)\//.test(page) }),
-  ],
-  vite: {
-    build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16', 'ios16'] },
-  },
+  integrations: [sitemap({ filter: (page) => !/\/(hvala|admin)\//.test(page) })],
+  vite: { build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16', 'ios16'] } },
 });

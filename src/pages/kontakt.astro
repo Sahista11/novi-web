@@ -1,18 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageTitle from '../components/PageTitle.astro';
 import { site } from '../lib/site';
 ---
 
 <Base
   title="Kontakt"
-  description={`Pišite nam, nazovite ili dođite u klub: ${site.address.street}, ${site.address.city}, ${site.entrance}. Rado odgovaramo na pitanja o treninzima i upisima.`}
+  description={`Pišite nam, nazovite ili dođite u klub: ${site.address}. Rado odgovaramo na pitanja o treninzima i upisima.`}
+  heading="Kontakt"
 >
-  <div class="wrap page">
-    <PageTitle title="Kontakt" />
-    <div class="layout">
-      <section aria-labelledby="obrazac">
-        <h2 id="obrazac">Kontaktirajte nas</h2>
+  <div class="wrap section halves">
+      <section>
+        <h2>Kontaktirajte nas</h2>
         <p>Pošaljite nam poruku preko obrasca. Polja označena zvjezdicom su obavezna.</p>
 
         <form name="contact" method="POST" action="/hvala/" data-netlify="true" data-netlify-recaptcha="true">
@@ -39,39 +37,27 @@ import { site } from '../lib/site';
       </section>
 
       <div class="details">
-        <section aria-labelledby="izravno">
-          <h2 id="izravno">Ostali kontakti</h2>
+        <section>
+          <h2>Ostali kontakti</h2>
           <dl>
-            <div>
-              <dt>E-mail</dt>
-              <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-            </div>
-            <div>
-              <dt>Mobitel</dt>
-              <dd><a href={`tel:${site.phone.international}`}>{site.phone.label}</a><br />{site.phone.contact}</dd>
-            </div>
-            <div>
-              <dt>Društvene mreže</dt>
-              <dd>
-                {site.social.map(({ label, href }, index) => <Fragment>{index > 0 && ', '}<a href={href}>{label}</a></Fragment>)}
-              </dd>
-            </div>
+            <dt>E-mail</dt>
+            <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            <dt>Mobitel</dt>
+            <dd><a href={`tel:${site.tel}`}>{site.mobitel}</a> {site.mobitelOsoba}</dd>
+            <dt>Društvene mreže</dt>
+            <dd>{Object.entries(site.social).map(([label, href]) => <a href={href}>{label}</a>)}</dd>
           </dl>
         </section>
 
-        <section aria-labelledby="lokacija">
-          <h2 id="lokacija">Gdje se nalazimo?</h2>
-          <p>
-            {site.address.street}, {site.address.postalCode} {site.address.city}, {site.entrance}.{' '}
-            <a href={site.mapUrl}>Otvori u Google kartama</a>
-          </p>
-          <div class="map" data-map={site.mapEmbed} data-title={`Karta: ${site.address.street}, ${site.address.city}`}>
+        <section>
+          <h2>Gdje se nalazimo?</h2>
+          <p>{site.address}. <a href={site.mapUrl}>Otvori u Google kartama</a></p>
+          <div class="map" data-map={site.mapEmbed} data-title={`Karta: ${site.address}`}>
             <button class="button" type="button">Prikaži kartu</button>
-            <p>Karta se učitava s Googleovih poslužitelja.</p>
+            <p class="small">Karta se učitava s Googleovih poslužitelja.</p>
           </div>
         </section>
       </div>
-    </div>
   </div>
 </Base>
 
@@ -88,77 +74,62 @@ import { site } from '../lib/site';
 </script>
 
 <style>
-  .page {
-    padding-bottom: var(--space-section);
-  }
-
-  .layout {
-    display: grid;
-    gap: 3.5rem;
-  }
-
-  h2 {
-    margin-bottom: 0.75rem;
+  h2,
+  dl {
+    margin-bottom: 1rem;
   }
 
   form {
     display: grid;
-    gap: 1.25rem;
-    margin-top: 1.75rem;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
   }
 
   label {
     display: block;
-    margin-bottom: 0.375rem;
+    margin-bottom: 0.5rem;
     color: var(--strong);
   }
 
-  input:not([type='hidden']),
+  input,
   textarea {
-    display: block;
     width: 100%;
-    padding: 0.75rem 0.875rem;
-    border: 1px solid var(--field-line);
+    padding: 0.75rem;
+    border: 1px solid #858585;
     border-radius: 0;
     background: var(--raised);
     color: var(--strong);
-    line-height: 1.4;
   }
 
   textarea {
-    min-height: 10rem;
+    display: block;
     resize: vertical;
-  }
-
-  input:focus-visible,
-  textarea:focus-visible {
-    border-color: var(--blue-light);
-    outline: 2px solid var(--blue-light);
-    outline-offset: 0;
   }
 
   form .button {
     justify-self: start;
   }
 
-  .details {
-    display: grid;
-    gap: 2.5rem;
-    align-content: start;
-  }
-
-  dl div {
-    padding-block: 0.75rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  dl div:first-child {
-    padding-top: 0;
+  section + section {
+    margin-top: 2.5rem;
   }
 
   dt {
     color: var(--muted);
-    font-size: 1rem;
+    font-size: var(--small);
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dd a {
+    padding-block: 0.5rem;
   }
 
   .map {
@@ -166,34 +137,18 @@ import { site } from '../lib/site';
     place-content: center;
     justify-items: center;
     gap: 0.75rem;
-    min-height: 14rem;
-    margin-top: 1.25rem;
-    padding: 1rem;
+    aspect-ratio: 4 / 3;
+    margin-top: 1.5rem;
     background: var(--raised);
-    text-align: center;
-  }
-
-  .map p {
-    color: var(--muted);
-    font-size: 1rem;
   }
 
   .map:has(iframe) {
-    display: block;
-    aspect-ratio: 4 / 3;
-    padding: 0;
+    place-content: stretch;
   }
 
   .map :global(iframe) {
     width: 100%;
     height: 100%;
     border: 0;
-  }
-
-  @media (min-width: 56em) {
-    .layout {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: 5rem;
-    }
   }
 </style>

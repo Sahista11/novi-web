@@ -1,23 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import { formatDate, getAuthor, isoDate, type Post } from '../lib/blog';
+import { getAuthor, isoDate, type Post } from '../lib/blog';
 
-interface Props {
-  post: Post;
-  eager?: boolean;
-}
-
-const { post, eager = false } = Astro.props;
+const { post } = Astro.props as { post: Post };
 const { name, photo } = await getAuthor(post);
-const { date } = post.data;
+const date = post.data.date.toLocaleDateString('hr-HR', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
-<div class="byline">
-  <Image src={photo} alt="" layout="none" width={96} height={96} fit="cover" position="top" loading={eager ? 'eager' : 'lazy'} />
-  <p>
-    {name}<br />
-    <time datetime={isoDate(date)}>{formatDate(date)}</time>
-  </p>
+<div class="byline small">
+  <Image src={photo} alt="" layout="none" width={96} height={96} fit="cover" position="top" />
+  <p>{name}<br /><time datetime={isoDate(post)}>{date}</time></p>
 </div>
 
 <style>
@@ -25,7 +17,6 @@ const { date } = post.data;
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: 1rem;
     line-height: 1.35;
   }
 
@@ -34,10 +25,5 @@ const { date } = post.data;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    object-fit: cover;
-  }
-
-  time {
-    color: var(--muted);
   }
 </style>

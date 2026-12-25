@@ -3,33 +3,39 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { notice, site } from '../lib/site';
+import { site } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
-  /** Absolute or root-relative URL; 1200 × 630 unless ogSize says otherwise. */
-  ogImage?: string;
-  ogImageAlt?: string;
-  ogSize?: { width: number; height: number };
+  /** The visible page title, for pages that don't bring their own. */
+  heading?: string;
+  lead?: string;
+  /** Share image. Pages without one use the club's default. */
+  og?: { src: string; alt: string; width: number; height: number };
   type?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
-const {
-  title,
-  description,
-  ogImage = '/og.jpg',
-  ogImageAlt = 'Bijeli skakač na šahovskoj ploči i logotip Šah kluba Končar',
-  ogSize = { width: 1200, height: 630 },
-  type = 'website',
-  noindex = false,
-  jsonLd = [],
-} = Astro.props;
+const { title, description, heading, lead, type = 'website', noindex, jsonLd = [] } = Astro.props;
+const { og = { src: '/og.jpg', alt: 'Bijeli skakač na šahovskoj ploči i logotip Šah kluba Končar', width: 1200, height: 630 } } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const social = {
+  site_name: site.name,
+  locale: 'hr_HR',
+  type,
+  title,
+  description,
+  url: canonical,
+  image: new URL(og.src, Astro.site).href,
+  'image:width': og.width,
+  'image:height': og.height,
+  'image:alt': og.alt,
+};
+// Chromium browsers prepare the page behind a link while it is being pressed or pointed at, so it opens instantly.
+const prerender = { where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/admin/*' } }] }, eagerness: 'moderate' };
 ---
 
 <!doctype html>
@@ -37,35 +43,21 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{title.includes(site.name) ? title : `${title} | ${site.name}`}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-
-    <Font cssVariable="--font-fira" preload={[{ weight: 400 }]} />
-    <Font cssVariable="--font-fira-condensed" preload />
-
+    <Font cssVariable="--font" preload />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name}: blog`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="hr_HR" />
-    <meta property="og:type" content={type} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
-    <meta property="og:image:width" content={String(ogSize.width)} />
-    <meta property="og:image:height" content={String(ogSize.height)} />
-    <meta property="og:image:alt" content={ogImageAlt} />
+    {Object.entries(social).map(([name, content]) => <meta property={`og:${name}`} content={String(content)} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
-
     {
       jsonLd.map((data) => (
         <script
@@ -75,56 +67,56 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
         />
       ))
     }
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [prerender] })} />
 
     {/* Opening an article: its preview photo and the article photo get the same transition name, so one grows into
         the other. Has to run before the first frame, so it is inline. Browsers without the API ignore it. */}
     <script is:inline>
-      (function () {
-        var list = /^\/(blog\/(\d+\/)?)?$/;
-        function ignore() {}
-        function name(otherUrl, transition, leaving, forward) {
-          if (!transition) return;
-          // A skipped transition (background tab, fast second click) rejects; that is not an error.
-          if (transition.ready) transition.ready.catch(ignore);
-          if (!otherUrl) return;
-          var other = new URL(otherUrl).pathname;
-          var photo = null;
-          var here = list.test(location.pathname);
-          var link = document.querySelector('main article a[href="' + CSS.escape(other) + '"]');
-          var preview = link && link.closest('article').querySelector('[data-post-photo]');
-          if (here) photo = preview;
-          else if (list.test(other)) photo = document.querySelector('[data-post-photo]');
-          // Article to article ("Još s bloga"): the preview on the way out, the main photo on the way in.
-          else if (/^\/blog\//.test(other) && forward) photo = leaving ? preview : document.querySelector('[data-post-photo]');
-          if (!photo) return;
-          photo.style.viewTransitionName = 'post-photo';
-          transition.finished.catch(ignore).then(function () {
-            photo.style.viewTransitionName = '';
-          });
+      function morph(event, otherUrl, leaving) {
+        var transition = event.viewTransition;
+        if (!transition || !otherUrl) return;
+        var link = 'main li:has(a[href="' + new URL(otherUrl).pathname + '"]) [data-photo]';
+        var preview = document.querySelector(link);
+        var main = document.querySelector('[data-post] [data-photo]');
+        var photo = leaving ? preview || main : main || preview;
+        function name(value) {
+          if (photo) photo.style.viewTransitionName = value;
         }
-        addEventListener('pageswap', function (event) {
-          if (event.activation) name(event.activation.entry.url, event.viewTransition, true, event.activation.navigationType === 'push');
-        });
-        addEventListener('pagereveal', function (event) {
-          var from = window.navigation && navigation.activation && navigation.activation.from;
-          name(from && from.url, event.viewTransition, false, !!from && navigation.activation.navigationType === 'push');
-        });
-      })();
+        name('post-photo');
+        // A skipped transition (background tab, fast second click) rejects; that is not an error.
+        transition.ready.catch(function () {});
+        transition.finished.then(name.bind(null, ''), name.bind(null, ''));
+      }
+      addEventListener('pageswap', function (event) {
+        morph(event, event.activation && event.activation.entry.url, true);
+      });
+      addEventListener('pagereveal', function (event) {
+        var from = window.navigation && navigation.activation && navigation.activation.from;
+        morph(event, from && from.url, false);
+      });
     </script>
   </head>
   <body>
     <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
     {
-      notice && (
+      site.notice && (
         <aside class="notice" aria-label="Obavijest">
           <p class="wrap">
-            <strong>{notice.title}</strong> {notice.text}
+            <b>{site.obavijest.naslov}</b> {site.notice}
           </p>
         </aside>
       )
     }
     <Header />
     <main id="sadrzaj" tabindex="-1">
+      {
+        heading && (
+          <header class="wrap page-title">
+            <h1>{heading}</h1>
+            {lead && <p class="lead">{lead}</p>}
+          </header>
+        )
+      }
       <slot />
     </main>
     <Footer />
@@ -134,12 +126,8 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 <style>
   .skip {
     position: absolute;
-    top: 0;
-    left: var(--gutter);
-    z-index: 10;
-    padding: 0.75rem 1.25rem;
-    background: var(--blue-light);
-    color: var(--black);
+    z-index: 1;
+    padding: 0.75rem 1.5rem;
     transform: translateY(-110%);
   }
 
@@ -147,22 +135,15 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     transform: none;
   }
 
+  .skip,
   .notice {
     background: var(--blue-light);
     color: var(--black);
-    font-size: 1rem;
+    font-size: var(--small);
     line-height: 1.4;
   }
 
   .notice p {
-    padding-block: 0.625rem;
-  }
-
-  .notice strong {
-    color: inherit;
-  }
-
-  main:focus {
-    outline: none;
+    padding-block: 0.5rem;
   }
 </style>

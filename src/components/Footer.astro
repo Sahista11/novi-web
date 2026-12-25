@@ -1,55 +1,36 @@
 ---
-import KoncarLogo from '../assets/blog/koncar-logo.svg';
+import koncar from '../assets/blog/koncar-logo.svg';
 import { nav, site } from '../lib/site';
 
-const year = new Date().getFullYear();
+const sponsor = '/blog/sponzori-sah-kluba-koncar/';
+const facts = { OIB: site.oib, 'Reg. br.': site.registarskiBroj, IBAN: site.iban };
 ---
 
-<footer class="site-footer">
+<footer class="site-footer small">
   <div class="wrap">
     <div class="columns">
-      <section aria-labelledby="footer-klub">
-        <h2 id="footer-klub">Kontakt</h2>
-        <address>
-          <p>{site.name}<br />{site.address.street}<br />{site.address.postalCode} {site.address.city}, {site.entrance}</p>
-          <p>
-            <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            <a href={`tel:${site.phone.international}`}>{site.phone.label}</a>
-          </p>
-        </address>
+      <section>
+        <h2>Kontakt</h2>
+        <p>{site.name}<br />{site.ulica}<br />{site.town}, {site.ulaz}</p>
+        <a class="underlined" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="underlined" href={`tel:${site.tel}`}>{site.mobitel}</a>
       </section>
-
-      <nav aria-labelledby="footer-stranice">
-        <h2 id="footer-stranice">Stranice</h2>
-        <ul role="list">
-          {nav.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
-          <li><a href="/blog/sponzori-sah-kluba-koncar/">Sponzori</a></li>
-        </ul>
+      <nav aria-label="Stranice">
+        <h2>Stranice</h2>
+        {Object.entries({ ...nav, Sponzori: sponsor }).map(([label, href]) => <a href={href}>{label}</a>)}
       </nav>
-
-      <section aria-labelledby="footer-mreze">
-        <h2 id="footer-mreze">Društvene mreže</h2>
-        <ul role="list">
-          {site.social.map(({ label, href }) => <li><a href={href} rel="me">{label}</a></li>)}
-        </ul>
+      <section>
+        <h2>Društvene mreže</h2>
+        {Object.entries(site.social).map(([label, href]) => <a href={href} rel="me">{label}</a>)}
       </section>
-
-      <section aria-labelledby="footer-podaci">
-        <h2 id="footer-podaci">Podaci udruge</h2>
-        <dl>
-          <div><dt>OIB</dt><dd>{site.oib}</dd></div>
-          <div><dt>Reg. br.</dt><dd>{site.registration}</dd></div>
-          <div><dt>IBAN</dt><dd>{site.iban}</dd></div>
-        </dl>
+      <section>
+        <h2>Podaci udruge</h2>
+        {Object.entries(facts).map(([label, value]) => <p class="fact"><span>{label}</span> {value}</p>)}
       </section>
     </div>
-
-    <div class="base">
-      <p>© {year} {site.name}</p>
-      <a class="sponsor" href="/blog/sponzori-sah-kluba-koncar/">
-        <span>Sponzor kluba</span>
-        <KoncarLogo width="112" height="22" role="img" aria-label="KONČAR" />
-      </a>
+    <div class="heading base">
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <a href={sponsor}>Sponzor kluba <img src={koncar.src} width="112" height="18" alt="KONČAR" loading="lazy" /></a>
     </div>
   </div>
 </footer>
@@ -57,92 +38,47 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     background: var(--black);
-    font-size: 1rem;
+    color: var(--text);
   }
 
   .columns {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem 2rem;
-    padding-block: 3.5rem 2.5rem;
-  }
-
-  @media (min-width: 34em) {
-    .columns {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 68em) {
-    .columns {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    gap: 2.5rem 1.5rem;
+    padding-block: 2.5rem;
   }
 
   h2 {
-    margin-bottom: 0.75rem;
-    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: var(--medium);
   }
 
-  address {
-    padding-top: 0.25rem;
-    font-style: normal;
-  }
-
-  address p + p {
-    margin-top: 0.75rem;
-  }
-
+  /* Links are 44 px high, so a thumb doesn't hit two of them. */
   a {
-    color: var(--text);
-    text-decoration-color: transparent;
-  }
-
-  address a {
-    text-decoration-color: currentColor;
-  }
-
-  nav a,
-  ul a {
-    display: inline-block;
-    padding-block: 0.25rem;
-  }
-
-  @media (hover: hover) {
-    a:hover {
-      color: var(--blue-mid);
-      text-decoration-color: currentColor;
-    }
-  }
-
-  dl div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.5rem;
-    padding-block: 0.25rem;
-  }
-
-  dt {
-    color: var(--muted);
-  }
-
-  dd {
-    overflow-wrap: anywhere;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .base {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding-block: 0.5rem 2rem;
-  }
-
-  .sponsor {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    width: fit-content;
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .underlined {
+    text-decoration: underline;
+  }
+
+  .fact {
+    padding-block: 0.25rem;
+  }
+
+  .fact span {
+    color: var(--muted);
+  }
+
+  .base {
+    align-items: center;
+    margin: 0;
+    padding-bottom: 1.5rem;
   }
 </style>

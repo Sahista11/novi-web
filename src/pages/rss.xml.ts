@@ -1,15 +1,13 @@
 import rss from '@astrojs/rss';
-import type { APIContext } from 'astro';
 import { getPosts, postUrl } from '../lib/blog';
 import { site } from '../lib/site';
 
-export async function GET(context: APIContext) {
-  const posts = await getPosts();
-  return rss({
+export const GET = async () =>
+  rss({
     title: `${site.name}: blog`,
     description: 'Novosti iz Šah kluba Končar.',
-    site: context.site!,
-    items: posts.map((post) => ({
+    site: import.meta.env.SITE,
+    items: (await getPosts()).map((post) => ({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.date,
@@ -17,4 +15,3 @@ export async function GET(context: APIContext) {
     })),
     customData: '<language>hr</language>',
   });
-}
