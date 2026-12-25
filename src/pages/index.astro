@@ -85,21 +85,6 @@ const club = {
   </section>
 </Base>
 
-{/* Netlify Identity sends CMS invitations and password resets to the home page with a token in the address. */}
-<script is:inline>
-  if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
-    var s = document.createElement('script');
-    s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
-    s.onload = function () {
-      window.netlifyIdentity.on('login', function () {
-        location.href = '/admin/';
-      });
-      window.netlifyIdentity.init();
-    };
-    document.head.append(s);
-  }
-</script>
-
 <style>
   .hero {
     position: relative;

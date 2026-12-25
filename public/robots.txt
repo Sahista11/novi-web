@@ -1,4 +1,3 @@
-# /admin/ nije blokiran, nego ima "noindex": tražilica ga mora moći pročitati da bi stranicu izbacila.
 User-agent: *
 Allow: /
 

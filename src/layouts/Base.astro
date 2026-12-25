@@ -35,7 +35,7 @@ const social = {
   'image:alt': og.alt,
 };
 // Chromium browsers prepare the page behind a link while it is being pressed or pointed at, so it opens instantly.
-const prerender = { where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/admin/*' } }] }, eagerness: 'moderate' };
+const prerender = { where: { href_matches: '/*' }, eagerness: 'moderate' };
 ---
 
 <!doctype html>

@@ -18,6 +18,6 @@ export default defineConfig({
       options: { variants: [{ weight: '400 700', src: ['./src/assets/fonts/schibsted-grotesk.woff2'] }] },
     },
   ],
-  integrations: [sitemap({ filter: (page) => !/\/(hvala|admin)\//.test(page) })],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/hvala/') })],
   vite: { build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16', 'ios16'] } },
 });

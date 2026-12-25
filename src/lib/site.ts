@@ -1,7 +1,6 @@
 import klub from '../data/klub.json';
 
-/* All club facts live in src/data/klub.json, which the club can also edit at /admin/ ("Podaci o klubu").
-   This file only adds what follows from them, so a change there shows up everywhere. */
+/* All club facts live in src/data/klub.json. This file only adds what follows from them, so a change there shows up everywhere. */
 
 export interface Program {
   dani: string;
