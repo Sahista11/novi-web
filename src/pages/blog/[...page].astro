@@ -1,0 +1,65 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PostBoard from '../../components/PostBoard.astro';
+import { getPosts, type Post } from '../../lib/blog';
+
+// One large post and six small ones fill the board exactly.
+export const getStaticPaths = (async ({ paginate }) => paginate(await getPosts(), { pageSize: 7 })) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<Post> };
+const pageUrl = (n: number) => (n === 1 ? '/blog/' : `/blog/${n}/`);
+const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
+---
+
+<Base
+  title={`Blog${suffix}`}
+  description={`Novosti iz Šah kluba Končar: rezultati liga i prvenstava, turniri i aktivnosti u klubu${suffix}.`}
+  heading="Blog"
+  lead="Rezultati liga i prvenstava, turniri i novosti iz kluba."
+>
+  <div class="wrap section">
+    <PostBoard posts={page.data} lead priority />
+
+    <nav aria-label="Stranice bloga">
+      <ul role="list">
+        {page.currentPage > 1 && <li><a href={pageUrl(page.currentPage - 1)} rel="prev">Noviji</a></li>}
+        {
+          Array.from({ length: page.lastPage }, (_, index) => index + 1).map((n) => (
+            <li>
+              <a href={pageUrl(n)} aria-label={`${n}. stranica`} aria-current={n === page.currentPage ? 'page' : undefined}>
+                {n}
+              </a>
+            </li>
+          ))
+        }
+        {page.currentPage < page.lastPage && <li><a href={pageUrl(page.currentPage + 1)} rel="next">Stariji</a></li>}
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 2.5rem;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a[aria-current] {
+    background: var(--blue);
+    color: var(--black);
+  }
+</style>

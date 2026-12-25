@@ -1,0 +1,111 @@
+---
+import { site } from '../lib/site';
+
+const { kadeti, natjecatelji, rekreativci, ukupno } = site.clanovi;
+const members = { kadeta: kadeti, natjecatelja: natjecatelji, rekreativaca: rekreativci, 'članova ukupno': ukupno };
+---
+
+<ul role="list">
+  {
+    Object.entries(members).map(([label, value]) => (
+      <li class="field">
+        <span class="number" data-roll>{value}+</span> <span>{label}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  /* The digits roll into place like a counter when they come into view. The page always contains the final number:
+     without JavaScript, or with reduced motion switched on, it simply stands there. */
+  const animations = new Map<Element, Animation[]>();
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+        observer.unobserve(target);
+        animations.get(target)?.forEach((animation) => animation.play());
+      }),
+    { threshold: 0.6 },
+  );
+
+  function prepare(number: Element) {
+    const text = number.textContent!;
+    number.innerHTML = `<span class="visually-hidden">${text}</span>`;
+    const reels = [...text].map((character, index) => {
+      const cell = document.createElement('span');
+      const strip = document.createElement('span');
+      cell.ariaHidden = 'true';
+      cell.append(strip);
+      number.append(cell);
+      // Each reel turns once more than the one before it, so the last digit settles last. The plus sign stands still.
+      const steps = character === '+' ? 0 : index * 10 + Number(character);
+      strip.textContent = steps || character === '0' ? Array.from({ length: steps + 1 }, (_, n) => n % 10).join('\n') : character;
+      const roll = strip.animate(
+        { transform: ['none', `translateY(${(-100 * steps) / (steps + 1)}%)`] },
+        { duration: 1000 + index * 350, easing: 'cubic-bezier(0.15, 0.75, 0.15, 1)', fill: 'both' },
+      );
+      roll.pause();
+      return roll;
+    });
+    animations.set(number, reels);
+    observer.observe(number);
+  }
+
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('[data-roll]').forEach(prepare);
+  }
+</script>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 2 × 2 on phones, 4 × 1 on wider screens: neighbours always differ. The total is the blue square. */
+  li {
+    aspect-ratio: 1;
+    container-type: inline-size;
+    line-height: 1.2;
+  }
+
+  li:is(:nth-child(2), :nth-child(3)) {
+    background: var(--black);
+  }
+
+  .number {
+    color: var(--blue);
+    font-size: 37cqi;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  li:last-child,
+  li:last-child .number {
+    background: var(--blue);
+    color: var(--black);
+  }
+
+  .number :global([aria-hidden]) {
+    display: inline-block;
+    height: 1.2em;
+    overflow: clip;
+    vertical-align: top;
+  }
+
+  .number :global([aria-hidden] span) {
+    display: block;
+    white-space: pre;
+  }
+
+  @media (min-width: 48em) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    li:nth-child(3) {
+      background: var(--raised);
+    }
+  }
+</style>
