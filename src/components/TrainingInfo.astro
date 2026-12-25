@@ -1,0 +1,74 @@
+---
+import Schedule from './Schedule.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  schedule: { day: string; time: string; group: string }[];
+  fees: { label: string; price: string }[];
+}
+
+const { schedule, fees } = Astro.props;
+---
+
+<aside aria-label="Termini, mjesto i članarina">
+  <Schedule caption="Termini" rows={schedule} />
+
+  <section>
+    <h2>Mjesto</h2>
+    <p>{site.address.street}, {site.address.city}, {site.entrance}. <a href={site.mapUrl}>Prikaži na karti</a></p>
+  </section>
+
+  <section>
+    <h2>Mjesečna članarina</h2>
+    <dl>
+      {fees.map(({ label, price }) => <div><dt>{label}</dt><dd>{price}</dd></div>)}
+    </dl>
+    <p>Uplaćuje se na račun kluba, IBAN <span class="iban">{site.iban}</span>.</p>
+  </section>
+
+  <div>
+    <a class="button" href="/kontakt/">Pridruži nam se</a>
+    <p class="note">Javite nam se prije prvog dolaska.</p>
+  </div>
+</aside>
+
+<style>
+  aside {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: var(--size-h3);
+  }
+
+  dl {
+    margin-bottom: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dd {
+    color: var(--strong);
+    font-weight: 600;
+  }
+
+  .iban {
+    white-space: nowrap;
+  }
+
+  .note {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+</style>

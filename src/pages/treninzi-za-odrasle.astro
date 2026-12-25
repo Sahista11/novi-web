@@ -1,0 +1,56 @@
+---
+import Training from '../layouts/Training.astro';
+import Faq from '../components/Faq.astro';
+import { training } from '../lib/site';
+---
+
+<Training
+  title="Šahovski treninzi za odrasle"
+  metaTitle="Šahovski treninzi za odrasle u Zagrebu"
+  description="Rekreativni šahovski treninzi za odrasle u Zagrebu, četvrtkom od 19:30 do 21:00. Pridruži nam se, odigraj koju partiju i nauči nešto novo."
+  {...training.adults}
+>
+  <section aria-labelledby="o-treninzima">
+    <h2 id="o-treninzima">O treninzima</h2>
+    <p>
+      Rekreativni treninzi za odrasle namijenjeni su svima koji žele poboljšati svoje šahovsko znanje i pronaći društvo s
+      kojim mogu odigrati nekoliko partija šaha. Naši su članovi najčešće studenti i mlađi zaposleni ljudi koji su počeli
+      igrati šah u tinejdžerskoj ili odrasloj dobi.
+    </p>
+  </section>
+
+  <section aria-labelledby="izgled-treninga">
+    <h2 id="izgled-treninga">Izgled treninga</h2>
+    <p>
+      Trening ima dva dijela. U prvom radimo na određenom dijelu šaha, na primjer na otvaranjima, središnjici, završnici
+      ili analizi partija. U drugom dijelu članovi međusobno igraju slobodne partije, uz povratne informacije trenera i
+      drugih članova. Svakom članu pristupamo individualno i pomažemo mu u šahovskom napretku.
+    </p>
+  </section>
+
+  <section aria-labelledby="treneri">
+    <h2 id="treneri">Naši treneri</h2>
+    <p>
+      Svi naši treneri završili su edukaciju Hrvatske olimpijske akademije za šahovske instruktore. Imaju bogato igračko
+      iskustvo na nacionalnoj i međunarodnoj razini te višegodišnje iskustvo u podučavanju šaha.
+    </p>
+  </section>
+
+  <Fragment slot="faq">
+    <Faq question="Je li nužno šahovsko predznanje?">
+      <p>
+        Većina naših polaznika dolazi s određenim predznanjem, ali to nije uvjet. Treninge prilagođavamo tako da ih svi
+        mogu pratiti. Trener će Vam dati smjernice u kojem smjeru razvijati svoje znanje i preporučiti potrebne
+        materijale. Interaktivne lekcije možete pronaći na <a href="https://lichess.org/learn#/">besplatnoj platformi
+        otvorenog koda Lichess</a>.
+      </p>
+    </Faq>
+    <Faq question="Što je uključeno u članarinu?">
+      <p>
+        U cijenu mjesečne klupske članarine uključene su sve aktivnosti u klubu i, za sve natjecatelje, godišnja
+        registracija pri Hrvatskom šahovskom savezu. Klub potiče i rekreativne igrače da igraju turnire, pa im za
+        određene turnire pomaže plaćanjem kotizacije.
+      </p>
+    </Faq>
+  </Fragment>
+</Training>

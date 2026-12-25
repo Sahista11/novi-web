@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import rooms from '../assets/site/klupske-prostorije.jpg';
+import history from '../assets/site/prostorije-kluba-60e.jpg';
+
+const widths = [400, 640, 960, 1300];
+const sizes = '(min-width: 78em) 560px, (min-width: 56em) 46vw, calc(100vw - 2.5rem)';
+---
+
+<Base
+  title="O nama"
+  description="Šah klub Končar neprofitna je udruga iz Zagreba, osnovana 1945. Natječemo se u kadetskoj i seniorskoj konkurenciji te vodimo školu šaha za djecu i odrasle."
+>
+  <div class="wrap">
+    <PageTitle title="O Šah klubu Končar" />
+
+    <section class="split" aria-labelledby="klub-danas">
+      <div class="stack">
+        <h2 id="klub-danas">Klub danas</h2>
+        <p>Šah klub Končar djeluje kao udruga i neprofitna organizacija.</p>
+        <p>
+          Klub se aktivno natječe u kadetskim i seniorskim natjecanjima. Najznačajniji rezultati u novijoj povijesti kluba
+          su višestruko osvajanje Kupa grada Zagreba u seniorskoj konkurenciji i pojedinačni rezultati naših kadeta na
+          prvenstvima Hrvatske: prvo mjesto u kategoriji do 8 godina i četvrto mjesto u kategoriji do 9 godina.
+        </p>
+        <p>
+          Najveće napore ulažemo u organizaciju aktivnosti u klubu: <a href="/treninzi-za-djecu/">treninge za djecu i
+          mlade</a>, <a href="/treninzi-za-odrasle/">treninge za odrasle</a>, turnire za natjecatelje,{' '}
+          <a href="/blog/sahovski-turniri-za-rekreativne-igrace/">otvorene rekreativne turnire</a> i turnire za djecu. Sve
+          članove potičemo na igranje šahovskih turnira i pritom im pružamo svu potrebnu podršku i pomoć.
+        </p>
+        <p>
+          Zahvaljujemo našem <a href="/blog/sponzori-sah-kluba-koncar/">sponzoru</a>, tvrtki Končar – Elektroindustrija
+          d.d., bez koje ne bismo mogli kontinuirano održavati navedene aktivnosti.
+        </p>
+      </div>
+      <Image
+        src={rooms}
+        alt="Klupske prostorije: dva duga niza stolova s postavljenim šahovskim pločama"
+        layout="none"
+        widths={widths.filter((w) => w <= rooms.width)}
+        sizes={sizes}
+        quality={74}
+        priority
+      />
+    </section>
+
+    <div class="values">
+      <section>
+        <h2>Misija</h2>
+        <p>Svim zainteresiranima pružiti mjesto za igrati i naučiti igrati šah. Obogatiti zagrebački i hrvatski šah.</p>
+      </section>
+      <section>
+        <h2>Vizija</h2>
+        <p>
+          Kontinuiranim radom unaprijediti klub te nastaviti biti jedan od najistaknutijih klubova na hrvatskoj šahovskoj
+          sceni.
+        </p>
+      </section>
+      <section>
+        <h2>Vrijednosti</h2>
+        <p>Članovi = klub. Veže nas strast prema šahu, dobrobit svih članova, otvorenost prema novome i razvoj kluba.</p>
+      </section>
+    </div>
+
+    <section class="split flip" aria-labelledby="povijest">
+      <figure>
+        <Image
+          src={history}
+          alt="Crno-bijela fotografija klupskih prostorija: muškarci u bijelim košuljama igraju šah za stolovima uz prozore"
+          layout="none"
+          widths={widths}
+          sizes={sizes}
+          quality={74}
+        />
+        <figcaption>Klupske prostorije 1960-ih. Zaposlenici Končara igraju šah.</figcaption>
+      </figure>
+      <div class="stack">
+        <h2 id="povijest">Povijest kluba</h2>
+        <p>
+          Šah klub Končar osnovan je 1945., a službeno registriran 25. siječnja 1949. godine. Kroz svoju bogatu povijest
+          osvojio je brojna odličja, među ostalim prva mjesta na Radničkim prvenstvima Jugoslavije, Kupovima maršala Tita i
+          Šahovskim festivalima. Krasi ga i organizacija brojnih šahovskih manifestacija na kojima su sudjelovali hrvatski
+          i svjetski šahovski prvaci, među njima Vasilij Smislov i Mihail Talj.
+        </p>
+        <p>
+          Klub ima i dugu povijest treniranja mlađih naraštaja te suradnje s odgojno-obrazovnim institucijama i društvenom
+          zajednicom. Brojni šahovski majstori, osvajači kadetskih i juniorskih prvenstava, liga i kupova, potekli su
+          upravo iz Šah kluba Končar. Danas su ti majstori ugledni akademski građani i svoje znanje prenose novim
+          generacijama. To nas i ne čudi jer je kvalitetan rad s mladima oduvijek bio temelj kluba. Cilj je takvog rada
+          odgovorna i društveno aktivna osoba koja doprinosi zajednici.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .split {
+    display: grid;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .split img {
+    width: 100%;
+  }
+
+  figcaption {
+    margin-top: 0.625rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .values {
+    display: grid;
+    gap: 2rem;
+    margin-block: var(--space-section);
+    padding-block: 2.5rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .values h2 {
+    margin-bottom: 0.5rem;
+    font-size: var(--size-h3);
+  }
+
+  .flip {
+    padding-bottom: var(--space-section);
+  }
+
+  /* On phones the heading comes before the photo in both halves. */
+  .flip figure {
+    order: 1;
+  }
+
+  @media (min-width: 48em) {
+    .values {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+  }
+
+  @media (min-width: 56em) {
+    .split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4rem;
+    }
+
+    .flip figure {
+      order: 0;
+    }
+  }
+</style>

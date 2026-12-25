@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+---
+
+<Base title="Stranica nije pronađena" description="Tražena stranica ne postoji." noindex>
+  <div class="wrap" style="padding-bottom: var(--space-section)">
+    <PageTitle title="Stranica nije pronađena" />
+    <div class="stack measure">
+      <p>Na ovoj adresi nema ničega. Možda je stranica premještena ili je u adresi tipfeler.</p>
+      <p>Krenite od <a href="/">naslovnice</a>, pogledajte <a href="/blog/">članke na blogu</a> ili nam <a href="/kontakt/">pišite</a>.</p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,161 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { notice, site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Absolute or root-relative URL of a 1200 × 630 image. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogImage = '/og.jpg',
+  ogImageAlt = 'Bijeli skakač na šahovskoj ploči i logotip Šah kluba Končar',
+  type = 'website',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+---
+
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <Font cssVariable="--font-fira" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-fira-condensed" preload />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: blog`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="hr_HR" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+
+    {
+      jsonLd.map((data) => (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}
+        />
+      ))
+    }
+
+    {/* Opening an article: its preview photo and the article photo get the same transition name, so one grows into
+        the other. Has to run before the first frame, so it is inline. Browsers without the API ignore it. */}
+    <script is:inline>
+      (function () {
+        var list = /^\/(blog\/(\d+\/)?)?$/;
+        function name(otherUrl, transition) {
+          if (!otherUrl || !transition) return;
+          var other = new URL(otherUrl).pathname;
+          var photo = null;
+          if (list.test(location.pathname)) {
+            var link = document.querySelector('main article a[href="' + CSS.escape(other) + '"]');
+            photo = link && link.closest('article').querySelector('[data-post-photo]');
+          } else if (list.test(other)) {
+            photo = document.querySelector('[data-post-photo]');
+          }
+          if (!photo) return;
+          photo.style.viewTransitionName = 'post-photo';
+          transition.finished.finally(function () {
+            photo.style.viewTransitionName = '';
+          });
+        }
+        addEventListener('pageswap', function (event) {
+          if (event.activation) name(event.activation.entry.url, event.viewTransition);
+        });
+        addEventListener('pagereveal', function (event) {
+          if (window.navigation && navigation.activation && navigation.activation.from)
+            name(navigation.activation.from.url, event.viewTransition);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+    {
+      notice && (
+        <aside class="notice" aria-label="Obavijest">
+          <p class="wrap">
+            <strong>{notice.title}</strong> {notice.text}
+          </p>
+        </aside>
+      )
+    }
+    <Header />
+    <main id="sadrzaj" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    z-index: 10;
+    padding: 0.75rem 1.25rem;
+    background: var(--blue-light);
+    color: var(--black);
+    transform: translateY(-110%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  .notice {
+    background: var(--blue-light);
+    color: var(--black);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .notice p {
+    padding-block: 0.625rem;
+  }
+
+  .notice strong {
+    color: inherit;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

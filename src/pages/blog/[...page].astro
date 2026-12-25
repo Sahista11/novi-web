@@ -1,0 +1,77 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, POSTS_PER_PAGE, type Post } from '../../lib/blog';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate(await getPosts(), { pageSize: POSTS_PER_PAGE })) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<Post> };
+const pageUrl = (n: number) => (n === 1 ? '/blog/' : `/blog/${n}/`);
+const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
+---
+
+<Base
+  title={`Blog${suffix}`}
+  description={`Novosti iz Šah kluba Končar: rezultati liga i prvenstava, turniri i aktivnosti u klubu${suffix}.`}
+>
+  <div class="wrap page">
+    <PageTitle title="Blog" />
+    <PostList posts={page.data} eager={1} />
+
+    <nav aria-label="Stranice bloga">
+      <ul role="list">
+        {page.currentPage > 1 && <li><a href={pageUrl(page.currentPage - 1)} rel="prev">Noviji</a></li>}
+        {
+          Array.from({ length: page.lastPage }, (_, index) => index + 1).map((n) => (
+            <li>
+              <a href={pageUrl(n)} aria-label={`${n}. stranica`} aria-current={n === page.currentPage ? 'page' : undefined}>
+                {n}
+              </a>
+            </li>
+          ))
+        }
+        {page.currentPage < page.lastPage && <li><a href={pageUrl(page.currentPage + 1)} rel="next">Stariji</a></li>}
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-bottom: var(--space-section);
+  }
+
+  nav {
+    margin-top: 2rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+    font: 500 1.25rem / 1 var(--condensed);
+    text-decoration: none;
+  }
+
+  a[aria-current] {
+    background: var(--blue);
+    color: var(--black);
+  }
+
+  @media (hover: hover) {
+    a:not([aria-current]):hover {
+      background: var(--raised);
+    }
+  }
+</style>

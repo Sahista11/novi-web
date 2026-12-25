@@ -1,0 +1,80 @@
+---
+interface Props {
+  question: string;
+}
+---
+
+<details>
+  <summary>
+    <h3>{Astro.props.question}</h3>
+  </summary>
+  <div class="answer stack"><slot /></div>
+</details>
+
+<style>
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    flex: none;
+    width: 1ch;
+    color: var(--blue-mid);
+    font: 400 1.75rem / 1 var(--sans);
+    text-align: center;
+  }
+
+  [open] summary::after {
+    content: '−';
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  @media (hover: hover) {
+    summary:hover h3 {
+      color: var(--blue-light);
+    }
+  }
+
+  .answer {
+    max-width: var(--measure);
+    padding-bottom: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 200ms ease-out,
+        content-visibility 200ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+</style>

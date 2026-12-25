@@ -1,0 +1,232 @@
+---
+import Logo from '../assets/site/logo.svg';
+import { nav } from '../lib/site';
+
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Šah klub Končar, naslovnica" aria-current={path === '/' ? 'page' : undefined}>
+      <Logo width="72" height="72" aria-hidden="true" />
+    </a>
+
+    <button class="toggle" type="button" popovertarget="izbornik" aria-label="Otvori izbornik">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M3 7h22M3 14h22M3 21h22" stroke="currentColor" stroke-width="2.5"></path>
+      </svg>
+    </button>
+
+    <nav id="izbornik" class="menu" popover aria-label="Glavni izbornik">
+      <button class="toggle close" type="button" popovertarget="izbornik" popovertargetaction="hide" aria-label="Zatvori izbornik">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M5 5l18 18M23 5L5 23" stroke="currentColor" stroke-width="2.5"></path>
+        </svg>
+      </button>
+      <ul role="list">
+        <li class="home"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Naslovnica</a></li>
+        {
+          nav.map(({ label, href }) => (
+            <li>
+              <a href={href} aria-current={current(href)}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('izbornik');
+  const close = () => {
+    if (menu?.matches(':popover-open')) menu.hidePopover();
+  };
+  // Rotating a tablet can switch to the desktop layout while the panel is open.
+  matchMedia('(min-width: 60em)').addEventListener('change', close);
+  // The back button restores the page as it was left; don't restore it with the menu open.
+  addEventListener('pageshow', (event) => event.persisted && close());
+</script>
+
+<style>
+  .site-header {
+    background: var(--black);
+    view-transition-name: site-header;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 5.5rem;
+  }
+
+  .logo {
+    margin-left: -0.75rem;
+    color: var(--blue);
+  }
+
+  .logo svg {
+    fill: currentColor;
+  }
+
+  .menu a {
+    color: var(--text);
+    font-family: var(--condensed);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .menu a[aria-current] {
+    color: var(--strong);
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.5em;
+  }
+
+  @media (hover: hover) {
+    .menu a:hover {
+      color: var(--blue-light);
+    }
+  }
+
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-right: -0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--blue-mid);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Phones and tablets: a panel from the right, as on the old site, but keyboard and
+     screen-reader friendly. It is a native popover, so it opens without waiting for JavaScript. */
+  @media (max-width: 59.99em) {
+    .menu {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(22rem, 86vw);
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 1.25rem var(--gutter) 2rem 2rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 0;
+      background: var(--black);
+      color: var(--text);
+    }
+
+    .menu::backdrop {
+      background: rgb(0 0 0 / 0.65);
+    }
+
+    .close {
+      margin: 0 -0.625rem 1.5rem auto;
+    }
+
+    .menu li {
+      border-top: 1px solid var(--line);
+    }
+
+    .menu a {
+      display: block;
+      padding-block: 0.875rem;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu a[aria-current] {
+      text-decoration: none;
+      box-shadow: inset 3px 0 var(--blue);
+      padding-left: 1rem;
+    }
+  }
+
+  @media (max-width: 59.99em) and (prefers-reduced-motion: no-preference) {
+    .menu {
+      transform: translateX(100%);
+      transition:
+        transform 240ms cubic-bezier(0.2, 0, 0, 1),
+        display 240ms allow-discrete,
+        overlay 240ms allow-discrete;
+    }
+
+    .menu:popover-open {
+      transform: none;
+    }
+
+    .menu::backdrop {
+      opacity: 0;
+      transition:
+        opacity 240ms ease-out,
+        display 240ms allow-discrete,
+        overlay 240ms allow-discrete;
+    }
+
+    .menu:popover-open::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      .menu:popover-open {
+        transform: translateX(100%);
+      }
+
+      .menu:popover-open::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (min-width: 60em) {
+    .toggle {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: visible;
+      background: none;
+      color: inherit;
+    }
+
+    .menu ul {
+      display: flex;
+      gap: 2.25rem;
+    }
+
+    .home {
+      display: none;
+    }
+
+    .menu a {
+      display: block;
+      padding-block: 0.75rem;
+      font-size: 1.1875rem;
+    }
+  }
+</style>
+
+<style is:global>
+  html:has(#izbornik:popover-open) {
+    overflow: hidden;
+  }
+</style>

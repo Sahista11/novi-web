@@ -1,0 +1,60 @@
+---
+interface Props {
+  caption: string;
+  rows: { day: string; time: string; group: string }[];
+}
+
+const { caption, rows } = Astro.props;
+const hasGroups = rows.some((row) => row.group);
+---
+
+<table>
+  <caption>{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Dan</th>
+      <th scope="col">Vrijeme</th>
+      {hasGroups && <th scope="col">Grupa</th>}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row, index) => {
+        const repeated = rows[index - 1]?.day === row.day;
+        return (
+          <tr>
+            <td>
+              <span class:list={{ 'visually-hidden': repeated }}>{row.day}</span>
+            </td>
+            <td class="time">{row.time}</td>
+            {hasGroups && <td>{row.group}</td>}
+          </tr>
+        );
+      })
+    }
+  </tbody>
+</table>
+
+<style>
+  caption {
+    padding-bottom: 0.5rem;
+    color: var(--strong);
+    font: 500 var(--size-h3) / 1.2 var(--condensed);
+    text-align: left;
+  }
+
+  .time {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 26rem) {
+    table {
+      font-size: 1rem;
+    }
+
+    th,
+    td {
+      padding-right: 0.625rem;
+    }
+  }
+</style>

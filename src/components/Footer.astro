@@ -1,0 +1,135 @@
+---
+import KoncarLogo from '../assets/blog/koncar-logo.svg';
+import { nav, site } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="columns">
+      <section aria-labelledby="footer-klub">
+        <h2 id="footer-klub">{site.name}</h2>
+        <address>
+          <p>{site.address.street}<br />{site.address.postalCode} {site.address.city}, {site.entrance}</p>
+          <p>
+            <a href={`mailto:${site.email}`}>{site.email}</a><br />
+            <a href={site.phone.href}>{site.phone.label}</a>
+          </p>
+        </address>
+      </section>
+
+      <nav aria-labelledby="footer-stranice">
+        <h2 id="footer-stranice">Stranice</h2>
+        <ul role="list">
+          {nav.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          <li><a href="/blog/sponzori-sah-kluba-koncar/">Sponzori</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="footer-mreze">
+        <h2 id="footer-mreze">Društvene mreže</h2>
+        <ul role="list">
+          {site.social.map(({ label, href }) => <li><a href={href} rel="me">{label}</a></li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="footer-podaci">
+        <h2 id="footer-podaci">Podaci udruge</h2>
+        <dl>
+          <div><dt>OIB</dt><dd>{site.oib}</dd></div>
+          <div><dt>Reg. br.</dt><dd>{site.registration}</dd></div>
+          <div><dt>IBAN</dt><dd>{site.iban}</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="base">
+      <p>© {year} {site.name}</p>
+      <a class="sponsor" href="/blog/sponzori-sah-kluba-koncar/">
+        <span>Sponzor kluba</span>
+        <KoncarLogo width="112" height="22" role="img" aria-label="KONČAR" />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--black);
+    font-size: 1rem;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2.5rem 2rem;
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  address p + p {
+    margin-top: 0.75rem;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration-color: transparent;
+  }
+
+  address a {
+    text-decoration-color: var(--blue);
+  }
+
+  nav a,
+  ul a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--blue-light);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  dl div {
+    display: flex;
+    gap: 0.5rem;
+    padding-block: 0.25rem;
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--blue);
+  }
+
+  .sponsor {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: -0.5rem;
+  }
+</style>

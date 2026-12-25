@@ -1,0 +1,340 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostImage from '../components/PostImage.astro';
+import PostList from '../components/PostList.astro';
+import hero from '../assets/site/hero.webp';
+import match from '../assets/blog/mec-treca-liga.webp';
+import { formatDate, getAuthor, getPosts, isLogo, isoDate, postUrl } from '../lib/blog';
+import { site, training } from '../lib/site';
+
+const [lead, ...rest] = (await getPosts()).filter((post) => post.data.featured && !isLogo(post)).slice(0, 4);
+const leadAuthor = await getAuthor(lead);
+
+const club = {
+  '@type': 'SportsClub',
+  '@id': new URL('/#klub', Astro.site).href,
+  name: site.name,
+  alternateName: site.shortName,
+  url: Astro.site!.href,
+  logo: new URL('/icons/icon-512.png', Astro.site).href,
+  image: new URL('/og.jpg', Astro.site).href,
+  description: site.description,
+  foundingDate: '1945',
+  sport: 'Chess',
+  email: site.email,
+  telephone: '+385995020933',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressCountry: 'HR',
+  },
+  sameAs: site.social.map(({ href }) => href),
+};
+---
+
+<Base
+  title="Šah klub Končar | Šahovski klub u Zagrebu"
+  description={site.description}
+  jsonLd={[club, { '@type': 'WebSite', name: site.name, url: Astro.site!.href, inLanguage: 'hr' }]}
+>
+  <section class="hero" aria-labelledby="naslov">
+    <Image
+      src={hero}
+      alt=""
+      layout="none"
+      widths={[640, 960, 1280, 1920]}
+      sizes="(min-width: 90em) 1440px, (min-width: 48em) 100vw, 150vw"
+      quality={80}
+      priority
+    />
+    <div class="wrap">
+      <h1 id="naslov">Šah klub <span>Končar</span></h1>
+      <p>
+        Šahovski klub u Zagrebu s tradicijom dugom više od 80 godina. Mjesto za igrati i trenirati šah. Započni svoje
+        šahovsko putovanje!
+      </p>
+      <a class="button" href="/kontakt/">Pridruži nam se</a>
+    </div>
+  </section>
+
+  <section class="section wrap activities" aria-labelledby="aktivnosti">
+    <div>
+      <h2 id="aktivnosti">Aktivnosti u klubu</h2>
+      <p class="lead">
+        Kod nas možeš pronaći treninge za djecu i odrasle, <a href="/blog/zimski-turnir-skole-saha/">dječje turnire</a>,{' '}
+        <a href="/blog/sahovski-turniri-za-rekreativne-igrace/">turnire za rekreativne igrače</a> i turnire za
+        natjecatelje. Tražiš li mjesto za nekoliko partija u opuštenoj atmosferi ili šahovski napredak, pronaći ćeš svoje
+        mjesto u Šah klubu Končar.
+      </p>
+    </div>
+
+    <div class="schedule">
+      <h2 id="raspored">Raspored aktivnosti</h2>
+      <ul role="list">
+        <li>
+          <a href="/treninzi-za-djecu/">Treninzi za djecu</a>
+          <span>{training.kids.days}</span>
+        </li>
+        <li>
+          <a href="/treninzi-za-odrasle/">Treninzi za odrasle</a>
+          <span>{training.adults.days}</span>
+        </li>
+        <li>
+          <a href="/kontakt/">Prijave u Školu šaha</a>
+          <span>Za sezonu 2026./2027.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap members" aria-labelledby="clanovi">
+    <Image
+      src={match}
+      alt="Ligaški meč u klupskim prostorijama: igrači sjede za dugim stolom s pločama, a dvojica stoje i prate partije"
+      layout="none"
+      widths={[400, 640, 800, 1100, 1400]}
+      sizes="(min-width: 78em) 690px, (min-width: 56em) 57vw, calc(100vw - 2.5rem)"
+      quality={72}
+    />
+    <div>
+      <h2 id="clanovi">Naši članovi u brojkama</h2>
+      <dl>
+        <div><dt>Kadeti</dt><dd>60+</dd></div>
+        <div><dt>Natjecatelji</dt><dd>30+</dd></div>
+        <div><dt>Rekreativci</dt><dd>20+</dd></div>
+        <div><dt>Ukupno članova</dt><dd>125+</dd></div>
+      </dl>
+      <p><a href="/o-nama/">Više o klubu</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="blog">
+    <div class="blog-head">
+      <h2 id="blog">Izdvojeno s našeg bloga</h2>
+      <a href="/blog/">Svi članci</a>
+    </div>
+    <article class="lead-post">
+      <PostImage post={lead} widths={[400, 640, 800, 1100, 1400]} sizes="(min-width: 78em) 690px, (min-width: 56em) 57vw, calc(100vw - 2.5rem)" />
+      <div>
+        <h3><a href={postUrl(lead)}>{lead.data.title}</a></h3>
+        <p class="meta">{leadAuthor.name}, <time datetime={isoDate(lead.data.date)}>{formatDate(lead.data.date)}</time></p>
+        <p>{lead.data.description}</p>
+      </div>
+    </article>
+    <PostList posts={rest} variant="grid" heading="h3" />
+  </section>
+</Base>
+
+{/* Netlify Identity sends CMS invitations and password resets to the home page with a token in the address. */}
+<script is:inline>
+  if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+    var s = document.createElement('script');
+    s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+    s.onload = function () {
+      window.netlifyIdentity.on('login', function () {
+        location.href = '/admin/';
+      });
+      window.netlifyIdentity.init();
+    };
+    document.head.append(s);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .hero > img {
+    position: absolute;
+    bottom: 0;
+    /* The knight stands right of the centre of the photo. On phones it is pulled in under the text. */
+    left: 50%;
+    width: max(150vw, 34rem);
+    max-width: none;
+    transform: translateX(-64%);
+  }
+
+  .hero .wrap {
+    position: relative;
+    padding-block: clamp(2.5rem, 1rem + 6vw, 7rem) clamp(17rem, 78vw, 26rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(3.25rem, 2.2rem + 5vw, 6rem);
+    line-height: 1;
+  }
+
+  .hero h1 span {
+    display: block;
+    color: var(--blue);
+    text-transform: uppercase;
+  }
+
+  .hero p {
+    max-width: 26rem;
+    margin-block: 1.5rem 2rem;
+    color: #dcdcdc;
+    font-size: var(--size-lead);
+    line-height: 1.5;
+  }
+
+  @media (min-width: 48em) {
+    .hero {
+      min-height: min(44rem, 62vw);
+      align-items: center;
+    }
+
+    .hero > img {
+      width: 100%;
+      height: 100%;
+      max-width: 90rem;
+      transform: translateX(-50%);
+      object-fit: cover;
+      object-position: 50% 100%;
+    }
+
+    .hero .wrap {
+      padding-block: 4rem 6rem;
+    }
+  }
+
+  .activities {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .activities h2 {
+    margin-bottom: 1rem;
+  }
+
+  .lead {
+    max-width: var(--measure);
+    font-size: var(--size-lead);
+    line-height: 1.55;
+  }
+
+  .schedule li {
+    display: grid;
+    gap: 0.125rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .schedule li:first-child {
+    padding-top: 0;
+  }
+
+  .schedule a {
+    justify-self: start;
+    font: 500 1.375rem / 1.3 var(--condensed);
+  }
+
+  .members {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .members img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+
+  .members dl {
+    margin-block: 1rem 1.25rem;
+  }
+
+  .members dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .members dd {
+    color: var(--strong);
+    font: 500 1.75rem / 1.2 var(--condensed);
+  }
+
+  .blog-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .lead-post {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .lead-post h3 {
+    font-size: var(--size-h2);
+  }
+
+  .lead-post h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lead-post h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .lead-post h3 a:focus-visible {
+    outline: none;
+  }
+
+  .lead-post h3 a:focus-visible::after {
+    outline: 3px solid var(--blue-light);
+    outline-offset: 6px;
+  }
+
+  @media (hover: hover) {
+    .lead-post:hover h3 a {
+      text-decoration: underline;
+      text-decoration-color: var(--blue);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .meta {
+    margin-block: 0.625rem 1rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  @media (min-width: 56em) {
+    .activities {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 5rem;
+    }
+
+    .members,
+    .lead-post {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .lead-post {
+      align-items: start;
+      margin-bottom: 3.5rem;
+    }
+  }
+</style>

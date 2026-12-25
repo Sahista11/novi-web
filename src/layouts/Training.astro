@@ -1,0 +1,84 @@
+---
+import Base from './Base.astro';
+import PageTitle from '../components/PageTitle.astro';
+import TrainingInfo from '../components/TrainingInfo.astro';
+
+interface Props {
+  title: string;
+  metaTitle: string;
+  description: string;
+  schedule: { day: string; time: string; group: string }[];
+  fees: { label: string; price: string }[];
+}
+
+const { title, metaTitle, description, schedule, fees } = Astro.props;
+---
+
+<Base title={metaTitle} description={description}>
+  <div class="wrap">
+    <PageTitle title={title} />
+    <div class="layout">
+      <div class="info"><TrainingInfo schedule={schedule} fees={fees} /></div>
+      <div class="text"><slot /></div>
+    </div>
+    <section class="section faq" aria-labelledby="pitanja">
+      <h2 id="pitanja">Često postavljena pitanja</h2>
+      <slot name="faq" />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .text {
+    max-width: var(--measure);
+  }
+
+  .text :global(section + section) {
+    margin-top: 2.5rem;
+  }
+
+  .text :global(h2) {
+    margin-bottom: 0.75rem;
+  }
+
+  .text :global(p + ul) {
+    margin-top: 0.75rem;
+  }
+
+  .text :global(ul) {
+    padding-left: 1.25rem;
+  }
+
+  .text :global(li + li) {
+    margin-top: 0.25rem;
+  }
+
+  .text :global(li::marker) {
+    color: var(--blue-mid);
+  }
+
+  .faq h2 {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 56em) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 25rem;
+      gap: 5rem;
+    }
+
+    .info {
+      grid-column: 2;
+    }
+
+    .text {
+      grid-area: 1 / 1;
+    }
+  }
+</style>
