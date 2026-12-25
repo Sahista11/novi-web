@@ -34,6 +34,7 @@ export default defineConfig({
       fallbacks: ['Arial Narrow', 'Arial', 'sans-serif'],
       options: {
         variants: [
+          { weight: 400, style: 'normal', src: ['./src/assets/fonts/fira-sans-condensed-400.woff2'] },
           { weight: 500, style: 'normal', src: ['./src/assets/fonts/fira-sans-condensed-500.woff2'] },
         ],
       },

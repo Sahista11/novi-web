@@ -13,7 +13,16 @@ interface Props {
 
 <style>
   details {
-    border-bottom: 1px solid var(--line);
+    background: var(--raised);
+  }
+
+  /* The open one turns black, which also gives blue links in the answer enough contrast. */
+  details[open] {
+    background: var(--black);
+  }
+
+  details + :global(details) {
+    margin-top: 0.25rem;
   }
 
   summary {
@@ -21,7 +30,7 @@ interface Props {
     justify-content: space-between;
     align-items: baseline;
     gap: 1.5rem;
-    padding-block: 1rem;
+    padding: 1.125rem var(--pad);
     cursor: pointer;
     list-style: none;
     -webkit-tap-highlight-color: transparent;
@@ -35,7 +44,7 @@ interface Props {
     content: '+';
     flex: none;
     width: 1ch;
-    color: var(--blue-mid);
+    color: var(--blue);
     font: 400 1.75rem / 1 var(--sans);
     text-align: center;
   }
@@ -51,17 +60,18 @@ interface Props {
 
   @media (hover: hover) {
     summary:hover h3 {
-      color: var(--blue-light);
+      color: var(--blue-mid);
     }
   }
 
   .answer {
-    max-width: var(--measure);
-    padding-bottom: 1.5rem;
+    max-width: 44rem;
+    padding: 0 var(--pad) 1.75rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     details {
+      transition: background-color 200ms ease-out;
       interpolate-size: allow-keywords;
     }
 

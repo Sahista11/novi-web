@@ -90,7 +90,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 
   @media (hover: hover) {
     .menu a:hover {
-      color: var(--blue-light);
+      color: var(--blue-mid);
     }
   }
 
@@ -103,7 +103,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     padding: 0;
     border: 0;
     background: none;
-    color: var(--blue-mid);
+    color: var(--blue);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
@@ -135,22 +135,18 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
       margin: 0 -0.625rem 1.5rem auto;
     }
 
-    .menu li {
-      border-top: 1px solid var(--line);
-    }
-
     .menu a {
       display: block;
       padding-block: 0.875rem;
-      font-size: 1.5rem;
-      line-height: 1.25;
+      font-size: 1.75rem;
+      font-weight: 400;
+      line-height: 1.2;
       -webkit-tap-highlight-color: transparent;
     }
 
     .menu a[aria-current] {
       text-decoration: none;
-      box-shadow: inset 3px 0 var(--blue);
-      padding-left: 1rem;
+      color: var(--blue);
     }
   }
 
@@ -215,15 +211,10 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
         gap: 0 1.5rem;
       }
 
-      .menu li {
-        border: 0;
-      }
-
       .menu a,
       .menu a[aria-current] {
         padding: 0.625rem 0;
         font-size: 1.1875rem;
-        box-shadow: none;
       }
     }
   }

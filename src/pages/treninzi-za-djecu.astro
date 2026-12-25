@@ -1,11 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import Training from '../layouts/Training.astro';
 import Faq from '../components/Faq.astro';
 import { training } from '../lib/site';
+import tournament from '../assets/blog/zimski-turnir-2023.webp';
 ---
 
 <Training
   title="Šahovski treninzi za djecu"
+  lead="Škola šaha za djecu od 6 godina, u malim grupama i sa stručnim trenerima."
   metaTitle="Škola šaha i treninzi za djecu u Zagrebu"
   description="Škola šaha za djecu od 6 godina u Zagrebu. Učenje kroz igru, grupe do dvanaestero djece i stručni treneri. Pogledajte termine i članarinu."
   {...training.kids}
@@ -37,6 +40,18 @@ import { training } from '../lib/site';
       i napretka. Koristimo svjetski priznate šahovske početnice i službene priručnike Svjetske šahovske federacije (FIDE).
     </p>
   </section>
+
+  <figure>
+    <Image
+      src={tournament}
+      alt="Polaznici Škole šaha s trenerima u klupskim prostorijama, ispred ormara s peharima"
+      layout="none"
+      widths={[400, 640, 885]}
+      sizes="(min-width: 41em) 608px, calc(100vw - 2.5rem)"
+      quality={74}
+    />
+    <figcaption>Zimski turnir Škole šaha 2023.</figcaption>
+  </figure>
 
   <section aria-labelledby="treneri">
     <h2 id="treneri">Naši treneri</h2>
@@ -72,3 +87,15 @@ import { training } from '../lib/site';
     </Faq>
   </Fragment>
 </Training>
+
+<style>
+  img {
+    width: 100%;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+</style>

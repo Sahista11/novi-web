@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
           <p>{site.name}<br />{site.address.street}<br />{site.address.postalCode} {site.address.city}, {site.entrance}</p>
           <p>
             <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            <a href={site.phone.href}>{site.phone.label}</a>
+            <a href={`tel:${site.phone.international}`}>{site.phone.label}</a>
           </p>
         </address>
       </section>
@@ -99,7 +99,7 @@ const year = new Date().getFullYear();
   }
 
   address a {
-    text-decoration-color: var(--blue);
+    text-decoration-color: currentColor;
   }
 
   nav a,
@@ -110,7 +110,7 @@ const year = new Date().getFullYear();
 
   @media (hover: hover) {
     a:hover {
-      color: var(--blue-light);
+      color: var(--blue-mid);
       text-decoration-color: currentColor;
     }
   }
@@ -137,8 +137,7 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: 1rem 2rem;
-    padding-block: 1.25rem;
-    border-top: 1px solid var(--blue);
+    padding-block: 0.5rem 2rem;
   }
 
   .sponsor {

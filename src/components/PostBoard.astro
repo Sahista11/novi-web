@@ -1,0 +1,135 @@
+---
+import Byline from './Byline.astro';
+import PostImage from './PostImage.astro';
+import { postUrl, tidyTitle, type Post } from '../lib/blog';
+
+interface Props {
+  posts: Post[];
+  /** The first post takes the large squares at the top. */
+  lead?: boolean;
+  heading?: 'h2' | 'h3';
+  /** The first photo is visible without scrolling. */
+  priority?: boolean;
+}
+
+const { posts, lead = false, heading: Heading = 'h2', priority = false } = Astro.props;
+const small = '(min-width: 78em) 288px, (min-width: 60em) 24vw, (min-width: 34em) 47vw, calc(100vw - 2.5rem)';
+const large = '(min-width: 78em) 864px, (min-width: 60em) 70vw, calc(100vw - 2.5rem)';
+---
+
+{/* A chessboard: photo squares and text squares take turns, and every row starts on the other colour. */}
+<ul role="list" class:list={['board', { 'has-lead': lead }]}>
+  {
+    posts.map((post, index) => {
+      const first = lead && index === 0;
+      return (
+        <li>
+          <article class:list={['move', { first }]}>
+            <PostImage
+              post={post}
+              sizes={first ? large : small}
+              widths={first ? [400, 640, 900, 1200, 1700] : [300, 400, 600, 800, 1000]}
+              priority={priority && index === 0}
+            />
+            <div class:list={['field', { dark: first }]}>
+              <Heading class="title">
+                <a href={postUrl(post)}>{tidyTitle(post)}</a>
+              </Heading>
+              {first && <p class="summary">{post.data.description}</p>}
+              <Byline post={post} />
+            </div>
+          </article>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .board {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  article {
+    display: grid;
+    height: 100%;
+  }
+
+  .field {
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.18;
+  }
+
+  .first .title {
+    font-size: var(--size-h2);
+    font-weight: 400;
+    line-height: 1.08;
+  }
+
+  .first .field {
+    justify-content: flex-start;
+  }
+
+  .first .field > :global(:last-child) {
+    margin-top: auto;
+  }
+
+  /* Tablets: one post per row, photo and text side by side as two squares. */
+  @media (min-width: 34em) {
+    .board {
+      gap: 0;
+    }
+
+    article:not(.first) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      --ratio: 1;
+    }
+
+    li:nth-child(even) article:not(.first) > :global(:first-child) {
+      order: 1;
+    }
+
+    .title {
+      font-size: clamp(1.5rem, 0.9rem + 1.8vw, 2rem);
+    }
+  }
+
+  /* Desktops: a board four squares wide. The large post covers three by two of them. */
+  @media (min-width: 60em) {
+    .board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .has-lead li:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .first {
+      grid-template-columns: 3fr 1fr;
+    }
+
+    .title {
+      font-size: 1.4375rem;
+    }
+
+    .first .title {
+      font-size: clamp(1.875rem, 0.75rem + 1.9vw, 2.375rem);
+    }
+
+    li:nth-child(even) article:not(.first) > :global(:first-child) {
+      order: 0;
+    }
+
+    .board:not(.has-lead) li:is(:nth-child(4n + 3), :nth-child(4n + 4)) article > :global(:first-child),
+    .has-lead li:is(:nth-child(4n + 2), :nth-child(4n + 3)) article > :global(:first-child) {
+      order: 1;
+    }
+  }
+</style>

@@ -6,7 +6,7 @@ import { site } from '../lib/site';
 
 <Base
   title="Kontakt"
-  description="Pišite nam, nazovite ili dođite u klub: Fallerovo šetalište 20, Zagreb, ulaz s istočne strane. Rado odgovaramo na pitanja o treninzima i upisima."
+  description={`Pišite nam, nazovite ili dođite u klub: ${site.address.street}, ${site.address.city}, ${site.entrance}. Rado odgovaramo na pitanja o treninzima i upisima.`}
 >
   <div class="wrap page">
     <PageTitle title="Kontakt" />
@@ -15,11 +15,8 @@ import { site } from '../lib/site';
         <h2 id="obrazac">Kontaktirajte nas</h2>
         <p>Pošaljite nam poruku preko obrasca. Polja označena zvjezdicom su obavezna.</p>
 
-        <form name="contact" method="POST" action="/hvala/" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="website">
+        <form name="contact" method="POST" action="/hvala/" data-netlify="true" data-netlify-recaptcha="true">
           <input type="hidden" name="form-name" value="contact" />
-          <p hidden>
-            <label>Ovo polje ostavite prazno: <input name="website" tabindex="-1" autocomplete="off" /></label>
-          </p>
           <p>
             <label for="name">Ime i prezime *</label>
             <input type="text" name="name" id="name" autocomplete="name" required />
@@ -51,7 +48,7 @@ import { site } from '../lib/site';
             </div>
             <div>
               <dt>Mobitel</dt>
-              <dd><a href={site.phone.href}>{site.phone.label}</a><br />{site.phone.contact}</dd>
+              <dd><a href={`tel:${site.phone.international}`}>{site.phone.label}</a><br />{site.phone.contact}</dd>
             </div>
             <div>
               <dt>Društvene mreže</dt>
@@ -68,7 +65,7 @@ import { site } from '../lib/site';
             {site.address.street}, {site.address.postalCode} {site.address.city}, {site.entrance}.{' '}
             <a href={site.mapUrl}>Otvori u Google kartama</a>
           </p>
-          <div class="map" data-map={site.mapEmbed}>
+          <div class="map" data-map={site.mapEmbed} data-title={`Karta: ${site.address.street}, ${site.address.city}`}>
             <button class="button" type="button">Prikaži kartu</button>
             <p>Karta se učitava s Googleovih poslužitelja.</p>
           </div>
@@ -83,7 +80,7 @@ import { site } from '../lib/site';
   map?.querySelector('button')?.addEventListener('click', () => {
     const frame = document.createElement('iframe');
     frame.src = map.dataset.map!;
-    frame.title = 'Karta: Fallerovo šetalište 20, Zagreb';
+    frame.title = map.dataset.title!;
     frame.referrerPolicy = 'no-referrer-when-downgrade';
     map.replaceChildren(frame);
     frame.focus();

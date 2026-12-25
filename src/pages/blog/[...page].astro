@@ -2,7 +2,7 @@
 import type { GetStaticPaths, Page } from 'astro';
 import Base from '../../layouts/Base.astro';
 import PageTitle from '../../components/PageTitle.astro';
-import PostList from '../../components/PostList.astro';
+import PostBoard from '../../components/PostBoard.astro';
 import { getPosts, POSTS_PER_PAGE, type Post } from '../../lib/blog';
 
 export const getStaticPaths = (async ({ paginate }) =>
@@ -18,8 +18,8 @@ const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
   description={`Novosti iz Šah kluba Končar: rezultati liga i prvenstava, turniri i aktivnosti u klubu${suffix}.`}
 >
   <div class="wrap page">
-    <PageTitle title="Blog" />
-    <PostList posts={page.data} eager={1} />
+    <PageTitle title="Blog" lead="Rezultati liga i prvenstava, turniri i novosti iz kluba." />
+    <PostBoard posts={page.data} lead priority />
 
     <nav aria-label="Stranice bloga">
       <ul role="list">
@@ -45,7 +45,7 @@ const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
   }
 
   nav {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
 
   ul {
@@ -61,6 +61,7 @@ const suffix = page.currentPage > 1 ? `, ${page.currentPage}. stranica` : '';
     min-height: 3rem;
     padding-inline: 0.75rem;
     font: 500 1.25rem / 1 var(--condensed);
+    color: var(--text);
     text-decoration: none;
   }
 

@@ -82,19 +82,20 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
       (function () {
         var list = /^\/(blog\/(\d+\/)?)?$/;
         function ignore() {}
-        function name(otherUrl, transition) {
+        function name(otherUrl, transition, leaving, forward) {
           if (!transition) return;
           // A skipped transition (background tab, fast second click) rejects; that is not an error.
           if (transition.ready) transition.ready.catch(ignore);
           if (!otherUrl) return;
           var other = new URL(otherUrl).pathname;
           var photo = null;
-          if (list.test(location.pathname)) {
-            var link = document.querySelector('main article a[href="' + CSS.escape(other) + '"]');
-            photo = link && link.closest('article').querySelector('[data-post-photo]');
-          } else if (list.test(other)) {
-            photo = document.querySelector('[data-post-photo]');
-          }
+          var here = list.test(location.pathname);
+          var link = document.querySelector('main article a[href="' + CSS.escape(other) + '"]');
+          var preview = link && link.closest('article').querySelector('[data-post-photo]');
+          if (here) photo = preview;
+          else if (list.test(other)) photo = document.querySelector('[data-post-photo]');
+          // Article to article ("Još s bloga"): the preview on the way out, the main photo on the way in.
+          else if (/^\/blog\//.test(other) && forward) photo = leaving ? preview : document.querySelector('[data-post-photo]');
           if (!photo) return;
           photo.style.viewTransitionName = 'post-photo';
           transition.finished.catch(ignore).then(function () {
@@ -102,11 +103,11 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
           });
         }
         addEventListener('pageswap', function (event) {
-          if (event.activation) name(event.activation.entry.url, event.viewTransition);
+          if (event.activation) name(event.activation.entry.url, event.viewTransition, true, event.activation.navigationType === 'push');
         });
         addEventListener('pagereveal', function (event) {
           var from = window.navigation && navigation.activation && navigation.activation.from;
-          name(from && from.url, event.viewTransition);
+          name(from && from.url, event.viewTransition, false, !!from && navigation.activation.navigationType === 'push');
         });
       })();
     </script>
