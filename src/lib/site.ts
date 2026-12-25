@@ -7,7 +7,6 @@ export interface Program {
   dob?: string;
   termini: { dan: string; vrijeme: string; grupa?: string }[];
   clanarine: { naziv: string; iznos: number }[];
-  uplata: string;
 }
 
 const town = `${klub.postanskiBroj} ${klub.grad}`;

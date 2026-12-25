@@ -37,13 +37,11 @@
     "clanarine": [
       { "naziv": "Jedan trening tjedno", "iznos": 30 },
       { "naziv": "Dva treninga tjedno", "iznos": 45 }
-    ],
-    "uplata": "Članarina za tekući mjesec uplaćuje se do kraja mjeseca na račun kluba."
+    ]
   },
   "odrasli": {
     "dani": "Četvrtkom od 19:30 do 21:00",
     "termini": [{ "dan": "Četvrtak", "vrijeme": "19:30–21:00" }],
-    "clanarine": [{ "naziv": "Članarina", "iznos": 40 }],
-    "uplata": "Uplaćuje se na račun kluba."
+    "clanarine": [{ "naziv": "Članarina", "iznos": 40 }]
   }
 }
