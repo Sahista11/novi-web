@@ -53,7 +53,7 @@ const club = {
     <div class="wrap">
       <h1 id="naslov">Šah klub <span>Končar</span></h1>
       <p>
-        Šahovski klub u Zagrebu s tradicijom dugom više od 80 godina. Mjesto za igrati i trenirati šah. Započni svoje
+        Šahovski klub u Zagrebu s tradicijom dugom više od 80 godina. Mjesto gdje se igra i trenira šah. Započni svoje
         šahovsko putovanje!
       </p>
       <a class="button" href="/kontakt/">Pridruži nam se</a>
@@ -66,8 +66,8 @@ const club = {
       <p class="lead">
         Kod nas možeš pronaći treninge za djecu i odrasle, <a href="/blog/zimski-turnir-skole-saha/">dječje turnire</a>,{' '}
         <a href="/blog/sahovski-turniri-za-rekreativne-igrace/">turnire za rekreativne igrače</a> i turnire za
-        natjecatelje. Tražiš li mjesto za nekoliko partija u opuštenoj atmosferi ili šahovski napredak, pronaći ćeš svoje
-        mjesto u Šah klubu Končar.
+        natjecatelje. Želiš li odigrati nekoliko partija u opuštenoj atmosferi ili napredovati u šahu,
+        u Šah klubu Končar pronaći ćeš svoje mjesto.
       </p>
     </div>
 
@@ -167,7 +167,7 @@ const club = {
   }
 
   .hero h1 {
-    font-size: clamp(3.25rem, 2.2rem + 5vw, 6rem);
+    font-size: min(clamp(3.25rem, 2.2rem + 5vw, 6rem), 17vw);
     line-height: 1;
   }
 
@@ -198,10 +198,20 @@ const club = {
       transform: translateX(-50%);
       object-fit: cover;
       object-position: 50% 100%;
+      /* On screens wider than the photo its sides fade into the black background. */
+      --fade: clamp(0px, 50vw - 45rem, 14rem);
+      mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
     }
 
     .hero .wrap {
       padding-block: 4rem 6rem;
+    }
+  }
+
+  /* Keeps the text clear of the knight. */
+  @media (min-width: 48em) and (max-width: 59.99em) {
+    .hero p {
+      max-width: 21rem;
     }
   }
 
@@ -322,7 +332,7 @@ const club = {
   @media (min-width: 56em) {
     .activities {
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 5rem;
+      gap: 3rem;
     }
 
     .members,

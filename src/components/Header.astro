@@ -43,7 +43,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 <script>
   const menu = document.getElementById('izbornik');
   const close = () => {
-    if (menu?.matches(':popover-open')) menu.hidePopover();
+    if (menu && 'popover' in menu && menu.matches(':popover-open')) menu.hidePopover();
   };
   // Rotating a tablet can switch to the desktop layout while the panel is open.
   matchMedia('(min-width: 60em)').addEventListener('change', close);
@@ -186,6 +186,44 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 
       .menu:popover-open::backdrop {
         opacity: 0;
+      }
+    }
+  }
+
+  /* Browsers from before the Popover API (iOS 16 and older): no panel, the links simply stand under the logo. */
+  @supports not selector(:popover-open) {
+    @media (max-width: 59.99em) {
+      .toggle {
+        display: none;
+      }
+
+      .bar {
+        flex-wrap: wrap;
+      }
+
+      .menu {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 0 0 1rem;
+        transform: none;
+      }
+
+      .menu ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+      }
+
+      .menu li {
+        border: 0;
+      }
+
+      .menu a,
+      .menu a[aria-current] {
+        padding: 0.625rem 0;
+        font-size: 1.1875rem;
+        box-shadow: none;
       }
     }
   }

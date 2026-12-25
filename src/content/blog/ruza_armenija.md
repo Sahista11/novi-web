@@ -1,6 +1,6 @@
 ---
 title: "Ruža Purkić na Europskom sveučilišnom prvenstvu u Erevanu"
-description: "Kapetanica naše ženske ekipe igrala je za Sveučilište u Zagrebu u Armeniji i s Ivanom Mikić osvojila 14. mjesto u rapidu i u blitzu."
+description: "Kapetanica naše ženske ekipe u Armeniji je igrala za Sveučilište u Zagrebu i s Ivanom Mikić osvojila 14. mjesto u rapidu i u blitzu."
 author: bruno-pavcevic
 date: 2025-09-25
 featured: false
@@ -14,4 +14,4 @@ Kapetanica naše ženske ekipe Ruža Purkić igrala je od 16. do 20. rujna 2025.
 
 U ženskoj ekipi Sveučilišta s njom je bila Ivana Mikić. Osvojile su 14. mjesto i u rapidu i u blitzu. Na prvenstvu je nastupila i muška ekipa Sveučilišta.
 
-Ponosni smo na Ružin nastup i na priznanje koje joj je Sveučilište ukazalo.
+Ponosni smo na Ružin nastup i na priznanje koje joj je Sveučilište odalo.

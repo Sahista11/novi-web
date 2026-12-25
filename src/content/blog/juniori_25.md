@@ -18,6 +18,6 @@ U 2. juniorskoj ligi igralo je 20 ekipa, a naša je završila na 4. mjestu. Već
 | Tomislav Vušak | 4,5 | 8 |
 | Andrej Krašnjak | 2 | 4 |
 
-Borna je na prvoj ploči imao pet pobjeda, dva remija i jedan poraz, što ga je učinilo drugom najboljom prvom pločom lige. Lovro ima 10 godina i ligu je završio neporažen, s dvije pobjede i dva remija.
+Borna je na prvoj ploči imao pet pobjeda, dva remija i jedan poraz i bio je druga najbolja prva ploča lige. Lovro ima 10 godina i ligu je završio neporažen, s dvije pobjede i dva remija.
 
 Na pojedinačnom juniorskom prvenstvu Hrvatske Luna je bila 7. među juniorkama do 19 godina. Borna je sa 6 bodova iz 9 partija zauzeo 10. mjesto među juniorima, iako je još kadet.

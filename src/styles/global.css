@@ -67,6 +67,11 @@ main {
   flex: 1;
 }
 
+/* Grid and flex children may shrink below their longest word, so enlarged text never widens the page. */
+:where(main, footer) * {
+  min-width: 0;
+}
+
 img,
 svg,
 iframe {
@@ -208,6 +213,8 @@ td {
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: baseline;
+  /* With very large text a word may break, but the page never scrolls sideways. */
+  overflow-wrap: anywhere;
 }
 
 th:last-child,
@@ -259,6 +266,15 @@ thead th {
   .prose :is(th, td) {
     padding-right: 0.625rem;
   }
+
+  .prose :is(th, td):last-child {
+    padding-right: 0;
+  }
+}
+
+/* Keeps a date on one line, unless the line is too narrow for it. */
+time {
+  display: inline-block;
 }
 
 /* Motion. Everything below is optional: browsers without support simply show the end state. */

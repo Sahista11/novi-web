@@ -32,7 +32,7 @@ Na prvoj ploči za Končar je debitirao Luka Matanović i odmah pobijedio. Luka 
 
 ## 3. kolo: 4,5:1,5 kod Odre
 
-U gostima kod Odre imali smo tri pobjede i tri remija, dakle nijednu izgubljenu partiju.
+U gostima kod Odre imali smo tri pobjede i tri remija, bez izgubljene partije.
 
 ## Slijedi Zaprešić
 

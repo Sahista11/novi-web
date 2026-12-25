@@ -9,9 +9,9 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="columns">
       <section aria-labelledby="footer-klub">
-        <h2 id="footer-klub">{site.name}</h2>
+        <h2 id="footer-klub">Kontakt</h2>
         <address>
-          <p>{site.address.street}<br />{site.address.postalCode} {site.address.city}, {site.entrance}</p>
+          <p>{site.name}<br />{site.address.street}<br />{site.address.postalCode} {site.address.city}, {site.entrance}</p>
           <p>
             <a href={`mailto:${site.email}`}>{site.email}</a><br />
             <a href={site.phone.href}>{site.phone.label}</a>
@@ -62,9 +62,21 @@ const year = new Date().getFullYear();
 
   .columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem 2rem;
     padding-block: 3.5rem 2.5rem;
+  }
+
+  @media (min-width: 34em) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 68em) {
+    .columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   h2 {
@@ -73,6 +85,7 @@ const year = new Date().getFullYear();
   }
 
   address {
+    padding-top: 0.25rem;
     font-style: normal;
   }
 
@@ -104,7 +117,8 @@ const year = new Date().getFullYear();
 
   dl div {
     display: flex;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
     padding-block: 0.25rem;
   }
 
@@ -113,6 +127,7 @@ const year = new Date().getFullYear();
   }
 
   dd {
+    overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
   }
 
@@ -130,6 +145,5 @@ const year = new Date().getFullYear();
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-right: -0.5rem;
   }
 </style>

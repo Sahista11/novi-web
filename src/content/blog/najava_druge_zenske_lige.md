@@ -21,4 +21,4 @@ Za Končar će igrati:
 | Ana Vuljanić | I |
 | Sara Karlušić | II |
 
-Ženska ekipa Končara postoji od prošle, 2024. godine, a osnovana je pod vodstvom kapetanice Ruže Purkić. Ponosni smo što smo prepoznali da treba nova, mlada ženska ekipa i što tako pridonosimo ženskom šahu u Hrvatskoj. Voljeli bismo da nam se u klubu pridruži još igračica.
+Ženska ekipa Končara postoji od prošle, 2024. godine, a osnovana je pod vodstvom kapetanice Ruže Purkić. Ponosni smo što smo prepoznali potrebu za novom, mladom ženskom ekipom i što tako pridonosimo razvoju ženskog šaha u Hrvatskoj. Voljeli bismo da nam se u klubu pridruži još igračica.

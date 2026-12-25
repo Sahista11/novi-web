@@ -5,15 +5,15 @@ author: bruno-erenda
 date: 2025-11-23
 featured: true
 image: ../../assets/blog/vodice-postolje-2025.jpeg
-imageAlt: "Trojica dječaka s peharima na dodjeli nagrada u Vodicama, među njima Lovro Lisjak"
+imageAlt: "Troje djece s peharima na dodjeli nagrada u Vodicama, među njima Lovro Lisjak"
 imagePosition: "50% 40%"
 ---
 
 Lovro Lisjak u Vodice je došao kao 22. nositelj, a kući se vraća kao prvak Hrvatske u ubrzanom šahu u kategoriji do 10 godina. Osvojio je 7,5 bodova iz 9 partija i zaradio 202 boda FIDE rapid rejtinga. Na brzopoteznom turniru dodao je i broncu, sa 6,5 bodova iz 9 partija.
 
-Pojedinačno kadetsko prvenstvo Hrvatske u ubrzanom i brzopoteznom šahu igralo se od 21. do 23. studenog. Za Končar su nastupili Lovro, Borna Mihoković, braća Skok i braća Krašnjak. U tablici su plasmani, a u zagradi bodovi iz 9 partija, kod Borne postotak.
+Pojedinačno kadetsko prvenstvo Hrvatske u ubrzanom (rapid) i brzopoteznom (blitz) šahu igralo se od 21. do 23. studenoga. Za Končar su nastupili Lovro, Borna Mihoković, braća Skok i braća Krašnjak. U tablici su plasmani, a u zagradi bodovi iz 9 partija, kod Borne postotak.
 
-| Igrač | Kategorija | Ubrzano | Brzopotezno |
+| Igrač | Uzrast | Rapid | Blitz |
 | --- | --- | --- | --- |
 | Lovro Lisjak | do 10 | 1. (7,5) | 3. (6,5) |
 | Roko Skok | do 10 | 10. (5) | 7. (5,5) |

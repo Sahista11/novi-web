@@ -15,15 +15,17 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post, newer, older } = Astro.props as { post: Post; newer?: Post; older?: Post };
-const { title, description, date, image, imageAlt, imageCaption } = post.data;
+const { title, description, date, image, imageAlt, imageCaption, imagePosition } = post.data;
 const author = await getAuthor(post);
 const { Content } = await render(post);
 const logo = isLogo(post);
 const portrait = image.height > image.width;
 
-const ogImage = logo
-  ? undefined
-  : (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: 'attention', format: 'jpg', layout: 'none' })).src;
+// Share image: 1.91:1, never enlarged. Photos too small for a large preview use the club's default image.
+const ogWidth = Math.min(1200, image.width, Math.floor(image.height * 1.905));
+const og = !logo && ogWidth >= 600 ? { width: ogWidth, height: Math.round(ogWidth / 1.905) } : undefined;
+const ogImage =
+  og && (await getImage({ src: image, ...og, fit: 'cover', position: 'attention', format: 'jpg', layout: 'none' })).src;
 const url = new URL(postUrl(post), Astro.site).href;
 const publisher = { '@type': 'SportsClub', '@id': new URL('/#klub', Astro.site).href, name: site.name, url: Astro.site!.href };
 ---
@@ -34,6 +36,7 @@ const publisher = { '@type': 'SportsClub', '@id': new URL('/#klub', Astro.site).
   type="article"
   ogImage={ogImage}
   ogImageAlt={ogImage && imageAlt}
+  ogSize={og}
   jsonLd={[
     {
       '@type': 'BlogPosting',
@@ -85,6 +88,7 @@ const publisher = { '@type': 'SportsClub', '@id': new URL('/#klub', Astro.site).
               sizes={portrait ? '(min-width: 34em) 480px, calc(100vw - 2.5rem)' : '(min-width: 50em) 720px, calc(100vw - 2.5rem)'}
               quality={74}
               priority
+              style={imagePosition && `object-position: ${imagePosition}`}
               data-post-photo
             />
           )
@@ -96,8 +100,8 @@ const publisher = { '@type': 'SportsClub', '@id': new URL('/#klub', Astro.site).
     </div>
 
     <nav aria-label="Susjedni članci">
-      {older && <a href={postUrl(older)} rel="prev"><span>Stariji članak</span>{older.data.title}</a>}
-      {newer && <a class="newer" href={postUrl(newer)} rel="next"><span>Noviji članak</span>{newer.data.title}</a>}
+      {newer && <a href={postUrl(newer)} rel="next"><span>Noviji članak</span>{newer.data.title}</a>}
+      {older && <a class="older" href={postUrl(older)} rel="prev"><span>Stariji članak</span>{older.data.title}</a>}
     </nav>
   </article>
 </Base>
@@ -148,9 +152,15 @@ const publisher = { '@type': 'SportsClub', '@id': new URL('/#klub', Astro.site).
     max-width: 30rem;
   }
 
+  .portrait img {
+    max-height: min(37.5rem, 112vw);
+    object-fit: cover;
+  }
+
   .logo img {
-    max-width: 20rem;
-    max-height: 12rem;
+    width: auto;
+    max-width: min(100%, 20rem);
+    max-height: 9rem;
   }
 
   figcaption {
@@ -177,6 +187,7 @@ const publisher = { '@type': 'SportsClub', '@id': new URL('/#klub', Astro.site).
     font: 500 1.25rem / 1.3 var(--condensed);
     color: var(--strong);
     text-decoration: none;
+    text-wrap: balance;
   }
 
   nav span {
@@ -200,7 +211,7 @@ const publisher = { '@type': 'SportsClub', '@id': new URL('/#klub', Astro.site).
       gap: 2.5rem;
     }
 
-    .newer {
+    .older {
       grid-column: 2;
       text-align: right;
     }

@@ -5,7 +5,7 @@ author: bruno-erenda
 date: 2026-11-15
 featured: true
 image: ../../assets/blog/koncar-dvostruki-prvak-2026.webp
-imageAlt: "Sedmorica članova ŠK Končar u klupskim prostorijama, šestorica s medaljama oko vrata, jedan drži pehar"
+imageAlt: "Sedmorica članova ŠK Končar ispred zidne šahovske ploče, šestorica s medaljama oko vrata, jedan drži pehar"
 ---
 
 Obje naše ekipe završile su sezonu na prvom mjestu, prva u 3.A ligi, a druga u seniorskoj 5.A ligi. Lige Hrvatskog šahovskog saveza u regiji Centar igrale su se od ožujka do listopada 2026., a za nas je to bila jedna od najuspješnijih sezona u novijoj povijesti kluba.
@@ -20,7 +20,7 @@ U ligu smo ušli kao favoriti i na kraju imali pet bodova više od drugoplasiran
 | 2. ŠK Velika Gorica | 13 | 35,0 |
 | 3. ŠK Zaprešić | 13 | 32,5 |
 
-Za prvu ekipu tijekom sezone igralo je 15 igrača. Najuspješniji je bio NM Boris Dugandžić na trećoj ploči, a najviše partija odigrao je MK Krešimir Skrbin. MK Bruno Pavčević na drugoj ploči nije izgubio nijednu, dok je MK Bruno Erenda na šestoj dobio nekoliko partija u mečevima koji su odlučivali o prvaku. S klupe je uskakao Borna Mihoković, kadet i polaznik naše škole šaha.
+Za prvu ekipu tijekom sezone igralo je 15 igrača. Najuspješniji je bio NM Boris Dugandžić na trećoj ploči, a najviše partija odigrao je MK Krešimir Skrbin. MK Bruno Pavčević na drugoj je ploči ostao bez poraza, a MK Bruno Erenda na šestoj je dobio nekoliko partija u odlučujućim mečevima. S klupe je uskakao Borna Mihoković, kadet i polaznik naše škole šaha.
 
 | Igrač | Bodovi | Partije |
 | --- | ---: | ---: |

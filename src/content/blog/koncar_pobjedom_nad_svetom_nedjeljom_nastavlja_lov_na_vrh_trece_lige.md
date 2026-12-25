@@ -20,6 +20,6 @@ U jesenskom nastavku 3.A lige centar na domaćem smo terenu svladali ŠK Sveta N
 | Krešimir Starčević | Luka Ljubić | 1:0 |
 | Tadija Dalić | Ivan Morić | 1:0 |
 
-Za jesenski dio sezone pojačao nas je Ivan Rajić, majstorski kandidat iz Bosne i Hercegovine. Bivši je kadetski i juniorski prvak te države, a igrao je i na europskim i svjetskim prvenstvima. Debi mu nije donio bod jer je izgubio od Bartola Šimunkovića, koji ove sezone ima stopostotan učinak. Ipak, s Rajićem u sastavu ostatak ekipe pomaknuo se ploču niže i ondje smo skupili bodove za pobjedu.
+Za jesenski dio sezone pojačao nas je Ivan Rajić, majstorski kandidat iz Bosne i Hercegovine. Bivši je kadetski i juniorski prvak države, a igrao je i na europskim i svjetskim prvenstvima. Debi mu nije donio bod jer je izgubio od Bartola Šimunkovića, koji ove sezone ima stopostotan učinak. Ipak, s Rajićem u sastavu ostatak ekipe pomaknuo se ploču niže i ondje smo skupili bodove za pobjedu.
 
-Do kraja prvenstva ostala su četiri kola i borba za naslov je otvorena. Drugi smo s 10 meč bodova, bod iza vodećeg ŠK Oroslavje. Prvo nas čeka gostovanje kod ŠK Travno, a taj bi meč mogao izravno odlučiti tko ide u viši rang.
+Do kraja prvenstva ostala su četiri kola i borba za naslov je otvorena. Drugi smo s 10 meč bodova, bod iza vodećeg ŠK Oroslavje. Prvi veliki ispit bit će gostovanje kod ŠK Travno, a taj bi meč mogao izravno odlučiti tko ide u viši rang.

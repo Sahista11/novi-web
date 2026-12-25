@@ -43,7 +43,7 @@ import { site } from '../lib/site';
 
       <div class="details">
         <section aria-labelledby="izravno">
-          <h2 id="izravno">Izravno</h2>
+          <h2 id="izravno">Ostali kontakti</h2>
           <dl>
             <div>
               <dt>E-mail</dt>
@@ -169,7 +169,7 @@ import { site } from '../lib/site';
     place-content: center;
     justify-items: center;
     gap: 0.75rem;
-    aspect-ratio: 4 / 3;
+    min-height: 14rem;
     margin-top: 1.25rem;
     padding: 1rem;
     background: var(--raised);
@@ -183,6 +183,7 @@ import { site } from '../lib/site';
 
   .map:has(iframe) {
     display: block;
+    aspect-ratio: 4 / 3;
     padding: 0;
   }
 

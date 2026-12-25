@@ -37,11 +37,11 @@ export const training = {
   kids: {
     days: 'Ponedjeljkom, utorkom i četvrtkom',
     schedule: [
-      { day: 'Ponedjeljak', time: '18:40 – 19:40', group: 'Početna' },
-      { day: 'Ponedjeljak', time: '19:45 – 21:00', group: 'Napredna' },
-      { day: 'Utorak', time: '18:40 – 19:40', group: 'Srednja' },
-      { day: 'Utorak', time: '19:45 – 21:00', group: 'Napredna' },
-      { day: 'Četvrtak', time: '18:40 – 19:40', group: 'Početna i srednja' },
+      { day: 'Ponedjeljak', time: '18:40–19:40', group: 'Početna' },
+      { day: 'Ponedjeljak', time: '19:45–21:00', group: 'Napredna' },
+      { day: 'Utorak', time: '18:40–19:40', group: 'Srednja' },
+      { day: 'Utorak', time: '19:45–21:00', group: 'Napredna' },
+      { day: 'Četvrtak', time: '18:40–19:40', group: 'Početna i srednja' },
     ],
     fees: [
       { label: 'Jedan trening tjedno', price: '30 €' },
@@ -50,7 +50,7 @@ export const training = {
   },
   adults: {
     days: 'Četvrtkom od 19:30 do 21:00',
-    schedule: [{ day: 'Četvrtak', time: '19:30 – 21:00', group: '' }],
+    schedule: [{ day: 'Četvrtak', time: '19:30–21:00', group: '' }],
     fees: [{ label: 'Članarina', price: '40 €' }],
   },
 };

@@ -12,10 +12,12 @@ interface Props {
 const { post, sizes, widths, priority = false } = Astro.props;
 const { image, imagePosition } = post.data;
 const logo = isLogo(post);
+// Small old portraits are shown whole: a 3:2 crop would cut the face.
+const whole = image.height > image.width && image.width < 400;
 ---
 
 {/* The headline next to it already says what the link is about, so the preview photo is decorative. */}
-<div class:list={['frame', { logo }]} data-post-photo>
+<div class:list={['frame', { logo, whole }]} data-post-photo>
   {
     logo ? (
       <img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
@@ -46,6 +48,10 @@ const logo = isLogo(post);
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .whole :global(img) {
+    object-fit: contain;
   }
 
   .logo {

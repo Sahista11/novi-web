@@ -46,7 +46,7 @@ collections:
       - { name: date, label: Datum objave, widget: datetime, format: YYYY-MM-DD, date_format: DD. MM. YYYY., time_format: false }
       - { name: featured, label: Prikaži na naslovnici, widget: boolean, default: false, required: false }
       - { name: image, label: Glavna slika, widget: image, hint: Dovoljna je jedna velika fotografija. Stranica sama radi manje verzije. }
-      - { name: imageAlt, label: Opis slike, widget: string, hint: Što se vidi na slici, za osobe koje je ne vide. }
+      - { name: imageAlt, label: Opis slike, widget: string, hint: 'Što se vidi na slici, za osobe koje je ne vide.' }
       - { name: imageCaption, label: Potpis ispod slike, widget: string, required: false }
       - name: imagePosition
         label: Izrez slike

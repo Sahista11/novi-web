@@ -29,7 +29,7 @@ Treća ekipa bila je četvrta u 4.a ligi. Dominiku Radovečkom ovo je bio prvi s
 Na kadetskom prvenstvu Grada Zagreba igralo se devet partija. Borna je sa sedam pobjeda i dva poraza postao viceprvak u konkurenciji do 15 godina, a Andrej Krašnjak osvojio je broncu među igračima do 13 godina.
 
 | Uzrast | Mjesto | Igrač | Bodovi |
-| --- | --- | ---: | ---: |
+| --- | --- | --- | ---: |
 | do 15 | 2. | Borna Mihoković | 7 |
 | do 15 | 6. | Tomislav Vušak | 6 |
 | do 15 | 10. | Ljudevit Miliša | 5 |

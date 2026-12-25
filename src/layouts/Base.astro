@@ -8,9 +8,10 @@ import { notice, site } from '../lib/site';
 interface Props {
   title: string;
   description: string;
-  /** Absolute or root-relative URL of a 1200 × 630 image. */
+  /** Absolute or root-relative URL; 1200 × 630 unless ogSize says otherwise. */
   ogImage?: string;
   ogImageAlt?: string;
+  ogSize?: { width: number; height: number };
   type?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
@@ -21,6 +22,7 @@ const {
   description,
   ogImage = '/og.jpg',
   ogImageAlt = 'Bijeli skakač na šahovskoj ploči i logotip Šah kluba Končar',
+  ogSize = { width: 1200, height: 630 },
   type = 'website',
   noindex = false,
   jsonLd = [],
@@ -58,8 +60,8 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(ogSize.width)} />
+    <meta property="og:image:height" content={String(ogSize.height)} />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
@@ -79,8 +81,12 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     <script is:inline>
       (function () {
         var list = /^\/(blog\/(\d+\/)?)?$/;
+        function ignore() {}
         function name(otherUrl, transition) {
-          if (!otherUrl || !transition) return;
+          if (!transition) return;
+          // A skipped transition (background tab, fast second click) rejects; that is not an error.
+          if (transition.ready) transition.ready.catch(ignore);
+          if (!otherUrl) return;
           var other = new URL(otherUrl).pathname;
           var photo = null;
           if (list.test(location.pathname)) {
@@ -91,7 +97,7 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
           }
           if (!photo) return;
           photo.style.viewTransitionName = 'post-photo';
-          transition.finished.finally(function () {
+          transition.finished.catch(ignore).then(function () {
             photo.style.viewTransitionName = '';
           });
         }
@@ -99,8 +105,8 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
           if (event.activation) name(event.activation.entry.url, event.viewTransition);
         });
         addEventListener('pagereveal', function (event) {
-          if (window.navigation && navigation.activation && navigation.activation.from)
-            name(navigation.activation.from.url, event.viewTransition);
+          var from = window.navigation && navigation.activation && navigation.activation.from;
+          name(from && from.url, event.viewTransition);
         });
       })();
     </script>

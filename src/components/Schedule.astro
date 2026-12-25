@@ -43,8 +43,11 @@ const hasGroups = rows.some((row) => row.group);
     text-align: left;
   }
 
-  .time {
-    white-space: nowrap;
+  @media (min-width: 22rem) {
+    .time,
+    tbody td:first-child {
+      white-space: nowrap;
+    }
   }
 
   @media (max-width: 26rem) {
