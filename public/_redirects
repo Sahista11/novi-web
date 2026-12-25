@@ -1,3 +1,6 @@
+# Kopije stranice na Netlifyjevim adresama vode na pravu domenu
+https://vibrant-euler-372a07.netlify.app/*     https://www.sahklubkoncar.com/:splat  301!
+https://capable-pithivier-862a4c.netlify.app/* https://www.sahklubkoncar.com/:splat  301!
 # Adrese sa stare stranice
 /blog/sponzori/               /blog/sponzori-sah-kluba-koncar/   301
 /blog/ljetni-turnir-2023/     /blog/ljetni-turnir-skole-saha/    301

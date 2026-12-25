@@ -1,5 +1,5 @@
+# /admin/ nije blokiran, nego ima "noindex": tražilica ga mora moći pročitati da bi stranicu izbacila.
 User-agent: *
 Allow: /
-Disallow: /admin/
 
 Sitemap: https://www.sahklubkoncar.com/sitemap-index.xml
