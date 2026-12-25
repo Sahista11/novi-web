@@ -17,6 +17,7 @@
   "facebook": "https://www.facebook.com/SahklubKoncar",
   "instagram": "https://www.instagram.com/sahklubkoncar/",
   "prijave": "Za sezonu 2026./2027.",
+  "dogadanja": [{ "naziv": "Klupska skupština i novogodišnji turnir", "datum": "2026-12-28" }],
   "clanovi": {
     "kadeti": 60,
     "natjecatelji": 30,
@@ -24,6 +25,7 @@
     "ukupno": 125
   },
   "djeca": {
+    "dob": "Za djecu koja imaju 6 ili više godina.",
     "dani": "Ponedjeljkom, utorkom i četvrtkom",
     "termini": [
       { "dan": "Ponedjeljak", "vrijeme": "18:40–19:40", "grupa": "Početna" },
@@ -35,11 +37,13 @@
     "clanarine": [
       { "naziv": "Jedan trening tjedno", "iznos": 30 },
       { "naziv": "Dva treninga tjedno", "iznos": 45 }
-    ]
+    ],
+    "uplata": "Članarina za tekući mjesec uplaćuje se do kraja mjeseca na račun kluba."
   },
   "odrasli": {
     "dani": "Četvrtkom od 19:30 do 21:00",
     "termini": [{ "dan": "Četvrtak", "vrijeme": "19:30–21:00" }],
-    "clanarine": [{ "naziv": "Članarina", "iznos": 40 }]
+    "clanarine": [{ "naziv": "Članarina", "iznos": 40 }],
+    "uplata": "Uplaćuje se na račun kluba."
   }
 }

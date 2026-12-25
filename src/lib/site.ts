@@ -4,8 +4,10 @@ import klub from '../data/klub.json';
 
 export interface Program {
   dani: string;
+  dob?: string;
   termini: { dan: string; vrijeme: string; grupa?: string }[];
   clanarine: { naziv: string; iznos: number }[];
+  uplata: string;
 }
 
 const town = `${klub.postanskiBroj} ${klub.grad}`;

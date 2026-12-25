@@ -9,6 +9,11 @@ import { site } from '../lib/site';
 
 const featured = (await getPosts()).filter((post) => post.data.featured && !isLogo(post)).slice(0, 5);
 
+const day = (date: string) => {
+  const text = new Date(date).toLocaleDateString('hr-HR', { dateStyle: 'full', timeZone: 'UTC' });
+  return text[0].toUpperCase() + text.slice(1);
+};
+
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const club = {
   '@type': 'SportsClub',
@@ -44,8 +49,8 @@ const club = {
     <div class="wrap">
       <h1>Šah klub <span>Končar</span></h1>
       <p class="lead">
-        Šahovski klub u Zagrebu s tradicijom dugom više od 80 godina. Mjesto gdje se igra i trenira šah. Započni svoje
-        šahovsko putovanje!
+        Šahovski klub u Zagrebu s tradicijom dugom više od 80 godina. Mjesto gdje se <strong>igra i trenira</strong> šah.
+        Započni svoje šahovsko putovanje!
       </p>
       <a class="button" href="/kontakt/">Pridruži nam se</a>
     </div>
@@ -67,7 +72,14 @@ const club = {
         <li><a href="/treninzi-za-djecu/">Treninzi za djecu</a> {site.djeca.dani}</li>
         <li><a href="/treninzi-za-odrasle/">Treninzi za odrasle</a> {site.odrasli.dani}</li>
         <li><a href="/kontakt/">Prijave u Školu šaha</a> {site.prijave}</li>
+        {site.dogadanja.map(({ naziv, datum }) => <li data-date={datum}><span>{naziv}</span> {day(datum)}</li>)}
       </ul>
+      {/* An event leaves the list the day after it takes place, without a new build. */}
+      <script is:inline>
+        document.querySelectorAll('[data-date]').forEach(function (item) {
+          if (item.dataset.date < new Date().toISOString().slice(0, 10)) item.remove();
+        });
+      </script>
     </div>
   </section>
 
@@ -169,10 +181,20 @@ const club = {
     gap: 0.5rem;
   }
 
-  .schedule a {
+  .schedule :is(a, span) {
     display: block;
     padding-top: 0.75rem;
     width: fit-content;
     font-size: var(--medium);
+    line-height: 1.45;
+  }
+
+  .schedule span {
+    color: var(--strong);
+  }
+
+  /* The first line stands level with the text beside it. */
+  .schedule li:first-child a {
+    padding-top: 0;
   }
 </style>

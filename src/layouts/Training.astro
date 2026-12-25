@@ -29,6 +29,7 @@ const groups = termini.some(({ grupa }) => grupa);
     <aside class="field dark" aria-label="Termini, mjesto i članarina">
       <div>
         <h2>Termini</h2>
+        {program.dob && <p>{program.dob}</p>}
         <table>
           <thead>
             <tr><th scope="col">Dan</th><th scope="col">Vrijeme</th>{groups && <th scope="col">Grupa</th>}</tr>
@@ -53,7 +54,7 @@ const groups = termini.some(({ grupa }) => grupa);
         <p>{site.address}. <a href={site.mapUrl}>Prikaži na karti</a></p>
         <h2>Mjesečna članarina</h2>
         {clanarine.map(({ naziv, iznos }) => <p class="fee">{naziv} <strong>{iznos} €</strong></p>)}
-        <p>Uplaćuje se na račun kluba, IBAN {site.iban}.</p>
+        <p>{program.uplata}<br />IBAN: {site.iban}</p>
         <a class="button" href="/kontakt/">Prijava na trening</a>
         <p class="small">Molimo najavu prije prvog dolaska.</p>
       </div>
