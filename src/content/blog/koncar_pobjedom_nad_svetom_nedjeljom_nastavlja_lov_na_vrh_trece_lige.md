@@ -1,6 +1,6 @@
 ---
 title: "Končar svladao Svetu Nedjelju 4:2 i drži drugo mjesto"
-description: "Četiri kola prije kraja 3.A lige centar imamo 10 meč bodova, jedan manje od vodećeg Oroslavja. Za Končar je debitirao Ivan Rajić."
+description: "Končar je na domaćem terenu svladao ŠK Sveta Nedjelja 4:2 u 3.A ligi centar. Drugi je na ljestvici s 10 meč bodova, bod iza Oroslavja."
 author: bruno-erenda
 date: 2025-09-14
 featured: false
@@ -9,17 +9,21 @@ imageAlt: "Igrači za pločama tijekom meča Končara i Svete Nedjelje"
 imagePosition: "50% 62%"
 ---
 
-U jesenskom nastavku 3.A lige centar na domaćem smo terenu svladali ŠK Sveta Nedjelja 4:2 i ostali u samom vrhu poretka.
+U nastavku jesenskog dijela sezone 3.A lige centar ŠK Končar je na domaćem terenu svladao ekipu ŠK Sveta Nedjelja rezultatom 4:2 i ostao u vrhu poretka.
 
-| Končar | Sveta Nedjelja | Rezultat |
-| --- | --- | :---: |
-| Bruno Pavčević | Igor Ševo | ½:½ |
-| Ivan Rajić | Bartol Šimunković | 0:1 |
-| Boris Dugandžić | Lovre Mahečić | 1:0 |
-| Krešimir Skrbin | Boris Galoić | ½:½ |
-| Krešimir Starčević | Luka Ljubić | 1:0 |
-| Tadija Dalić | Ivan Morić | 1:0 |
+Za jesenski dio sezone redove Končara pojačao je majstorski kandidat iz Bosne i Hercegovine Ivan Rajić, bivši kadetski i juniorski prvak države s nastupima na europskim i svjetskim prvenstvima.
 
-Za jesenski dio sezone pojačao nas je Ivan Rajić, majstorski kandidat iz Bosne i Hercegovine. Bivši je kadetski i juniorski prvak države, a igrao je i na europskim i svjetskim prvenstvima. Debi mu nije donio bod jer je izgubio od Bartola Šimunkovića, koji ove sezone ima stopostotan učinak. Ipak, s Rajićem u sastavu ostatak ekipe pomaknuo se ploču niže i ondje smo skupili bodove za pobjedu.
+Rajić je u debiju poražen od Bartola Šimunkovića, koji ove sezone ima stopostotan učinak, ali je njegov dolazak omogućio da se ostatak ekipe pomakne za ploču niže, gdje je Končar osvojio bodove za pobjedu.
 
-Do kraja prvenstva ostala su četiri kola i borba za naslov je otvorena. Drugi smo s 10 meč bodova, bod iza vodećeg ŠK Oroslavje. Prvi veliki ispit bit će gostovanje kod ŠK Travno, a taj bi meč mogao izravno odlučiti tko ide u viši rang.
+## Pojedinačni rezultati
+
+- Bruno Pavčević - Igor Ševo ½:½
+- Ivan Rajić - Bartol Šimunković 0:1
+- Boris Dugandžić - Lovre Mahečić 1:0
+- Krešimir Skrbin - Boris Galoić ½:½
+- Krešimir Starčević - Luka Ljubić 1:0
+- Tadija Dalić - Ivan Morić 1:0
+
+Četiri kola prije kraja, Končar je na drugom mjestu s 10 meč bodova, bod iza vodećeg ŠK Oroslavje.
+
+Sljedeće je gostovanje kod ŠK Travno, u meču koji bi mogao izravno odlučiti o putniku u viši rang.

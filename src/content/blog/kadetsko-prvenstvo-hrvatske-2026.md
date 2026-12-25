@@ -1,6 +1,6 @@
 ---
-title: "Matilda Vlajčević prvakinja Hrvatske do 15 godina"
-description: "Matilda je u Trogiru bez poraza osvojila naslov u standardnom šahu. Lovro Lisjak bio je četvrti, a Josip Juroš 19. među dječacima do 11 godina."
+title: "ŠK Končar ima kadetsku prvakinju Hrvatske"
+description: "Matilda Vlajčević prvakinja je Hrvatske u standardnom šahu za djevojčice do 15 godina. Četvrto je mjesto osvojio Lovro Lisjak, a Josip Juroš 19."
 author: bruno-erenda
 date: 2026-04-15
 featured: true
@@ -9,10 +9,12 @@ imageAlt: "Matilda Vlajčević s peharom za prvo mjesto na kadetskom prvenstvu H
 imagePosition: "50% 14%"
 ---
 
-Končar ima kadetsku prvakinju Hrvatske. Matilda Vlajčević pobijedila je u konkurenciji djevojčica do 15 godina na prvenstvu u standardnom šahu, koje se za uskrsnih praznika, od 28. ožujka do 2. travnja, igralo u Trogiru.
+Kadetsko prvenstvo Hrvatske u standardnom šahu održano je u Trogiru od 28. ožujka do 2. travnja, tijekom uskrsnih praznika.
 
-Matilda je turnir počela kao prva nositeljica, a završila ga sa šest pobjeda, tri remija i bez poraza. Uz naslov je osvojila 40 FIDE rejting bodova i izborila nastup na svjetskom ili europskom prvenstvu u standardnom šahu. Čestitamo joj i želimo puno sreće u nastavku natjecanja.
+Klub su predstavljali Josip Juroš, Lovro Lisjak i Matilda Vlajčević. Matilda je opravdala status prve nositeljice turnira: sa šest pobjeda i tri remija, bez ijednog poraza, osvojila je prvo mjesto u konkurenciji djevojčica do 15 godina. Ovim rezultatom osvojila je 40 FIDE rejting bodova i izborila nastup na svjetskom ili europskom prvenstvu u standardnom šahu. Čestitamo joj na izvanrednom uspjehu i želimo puno sreće u nastavku natjecanja.
 
-Lovro Lisjak bio je osmi nositelj među dječacima do 11 godina. Skupio je 6,5 bodova iz 9 partija, ali o postolju su odlučivali dodatni kriteriji i ovaj put nisu išli njemu u korist, pa je završio četvrti. Rejting mu je porastao za 48 bodova. Realno je očekivati da će uskoro biti među prva tri u Hrvatskoj.
+Lovro Lisjak, osmi nositelj turnira, osvojio je četvrto mjesto u konkurenciji dječaka do 11 godina, sa 6,5 bodova iz 9 partija. O plasmanu na postolje odlučivali su dodatni kriteriji, koji mu ovaj put nisu bili naklonjeni. Lovro je pritom osvojio 48 rejting bodova. Vjerujemo da će uskoro ostvariti plasman među tri najbolja u Hrvatskoj.
 
-U istoj je kategoriji igrao i Josip Juroš, kojem je ovo bio prvi nastup na državnom prvenstvu. S 5 bodova iz 9 partija zauzeo je 19. mjesto.
+Josip Juroš je na svom debitantskom nastupu na državnom prvenstvu, također u kategoriji do 11 godina, osvojio 5 bodova iz 9 partija i zauzeo 19. mjesto.
+
+Čestitke svim kadetima na izvrsnim nastupima i dostojnom predstavljanju kluba!

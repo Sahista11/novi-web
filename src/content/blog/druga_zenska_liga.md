@@ -1,6 +1,6 @@
 ---
-title: "Ženska ekipa Končara izborila Prvu hrvatsku ligu"
-description: "Drugim mjestom na Drugoj hrvatskoj šahovskoj ligi za žene u Križevcima izborile smo nastup u najvišem rangu iduće godine."
+title: "Šahistice Končara izborile Prvu ligu"
+description: "Ženska ekipa Končara osvojila je drugo mjesto u 2. ligi u Križevcima i osigurala plasman u najviši rang hrvatskog ženskog šaha."
 author: ruza-purkic
 date: 2025-11-20
 featured: true
@@ -8,12 +8,19 @@ image: ../../assets/blog/zenska-ekipa-krizevci.jpg
 imageAlt: "Četiri šahistice Končara nakon turnira u Križevcima, jedna drži pehar"
 ---
 
-Iduće godine igramo Prvu hrvatsku šahovsku ligu za žene. Plasman smo izborile 15. i 16. studenoga 2025. u Križevcima, gdje smo na Drugoj ligi osvojile drugo mjesto. Turnir je bio kvalifikacijski, a ulazak u Prvu ligu bio nam je i cilj.
+Druga hrvatska šahovska liga za žene održala se 15. i 16. studenoga 2025. u Križevcima.
 
-Za Končar smo igrale Ema Walter (WFM), Ruža Purkić (MK), Luna Vukoja (MK) i Sara Karlušić (II).
+Boje kluba branila je postava:
 
-Nastupile su tri ekipe, a igrala su se dva kola. U prvom smo pobijedile KŠK Karlovac 2,5:1,5, a dan kasnije remizirale s ekipom ŠK Bošnjaci.
+- Ema Walter, WFM
+- Ruža Purkić, MK
+- Luna Vukoja, MK
+- Sara Karlušić, II
+
+Na natjecanju su nastupile tri ekipe, a igralo se kroz dva kola. U prvom kolu, odigranom 15. studenoga, naše su šahistice pobijedile ekipu KŠK Karlovac rezultatom 2,5:1,5. U drugom kolu, odigranom dan kasnije, remizirale su protiv ekipe ŠK Bošnjaci.
 
 ![Igračice Karlovca i Končara za pločama tijekom meča u Križevcima](../../assets/blog/karlovac-koncar-krizevci.jpg)
 
-Za ženski šah u našem klubu ovo puno znači i curama čestitam na borbenosti. Za iduću godinu u najvišem rangu planiramo pojačanja.
+Ovim rezultatima naše su šahistice turnir završile na drugom mjestu. Kako je turnir bio kvalifikacijskog karaktera, ovaj plasman donio nam je ulazak u Prvu hrvatsku šahovsku ligu za žene.
+
+Veselimo se izazovima koji nas čekaju iduće godine u najvišem rangu natjecanja. Planiramo pojačanja. Čestitke curama na borbenosti i rezultatu!

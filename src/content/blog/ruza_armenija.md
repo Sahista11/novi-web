@@ -1,6 +1,6 @@
 ---
 title: "Ruža Purkić na Europskom sveučilišnom prvenstvu u Erevanu"
-description: "Kapetanica naše ženske ekipe u Armeniji je igrala za Sveučilište u Zagrebu i s Ivanom Mikić osvojila 14. mjesto u rapidu i u blitzu."
+description: "Ruža Purkić, kapetanica ženske ekipe ŠK Končar, igrala je za Sveučilište u Zagrebu na Europskom sveučilišnom prvenstvu u Erevanu. S Ivanom Mikić osvojila je 14. mjesto u rapidu i blitzu."
 author: bruno-pavcevic
 date: 2025-09-25
 featured: false
@@ -10,8 +10,10 @@ imageCaption: "Predstavnici Sveučilišta u Zagrebu. Ruža je druga slijeva."
 imagePosition: "50% 88%"
 ---
 
-Kapetanica naše ženske ekipe Ruža Purkić igrala je od 16. do 20. rujna 2025. za Sveučilište u Zagrebu na Europskom sveučilišnom prvenstvu u Erevanu, u Armeniji.
+Kapetanica naše ženske ekipe, Ruža Purkić, predstavljala je Sveučilište u Zagrebu na Europskom sveučilišnom prvenstvu održanom od 16. do 20. rujna 2025. u Erevanu (Armenija).
 
-U ženskoj ekipi Sveučilišta s njom je bila Ivana Mikić. Osvojile su 14. mjesto i u rapidu i u blitzu. Na prvenstvu je nastupila i muška ekipa Sveučilišta.
+Ruža je zajedno s Ivanom Mikić nastupila za žensku ekipu Sveučilišta u Zagrebu i osvojila 14. mjesto u rapidu i u blitzu.
 
-Ponosni smo na Ružin nastup i na priznanje koje joj je Sveučilište odalo.
+Na prvenstvu je nastupila i muška ekipa Sveučilišta.
+
+Ružin nastup, kao i priznanje koje joj je ukazalo Sveučilište u Zagrebu, posebno nas veseli i čini ponosnima.

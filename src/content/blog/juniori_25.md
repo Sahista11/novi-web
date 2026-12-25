@@ -1,6 +1,6 @@
 ---
-title: "Juniori Končara četvrti u 2. ligi, u ekipi većinom kadeti"
-description: "U 2. juniorskoj ligi bili smo četvrti od 20 ekipa, a Borna Mihoković druga najbolja prva ploča. Donosimo i rezultate s prvenstva Hrvatske."
+title: "Juniori Končara četvrti u 2. ligi"
+description: "Juniorska ekipa ŠK Končar osvojila je 4. mjesto u 2. ligi. Borna Mihoković bio je druga najbolja prva ploča, a Luna Vukoja 7. među juniorkama do 19 godina."
 author: bruno-erenda
 date: 2025-11-07
 featured: false
@@ -8,16 +8,31 @@ image: ../../assets/blog/juniori-2025.jpeg
 imageAlt: "Juniori Končara za pločama u meču protiv Stridona iz Štrigove"
 ---
 
-U 2. juniorskoj ligi igralo je 20 ekipa, a naša je završila na 4. mjestu. Većinu postave činili su kadeti, kojima je ovo bio prvi juniorski nastup. S puno iskusnijim protivnicima igrali su ravnopravno i sve do posljednjeg kola bili u igri za medalju. Na kraju je do postolja nedostajalo jedno mjesto.
+## Ekipno juniorsko natjecanje
 
-| Igrač | Bodovi | Partije |
-| --- | ---: | ---: |
-| Borna Mihoković | 6 | 8 |
-| Lovro Lisjak | 3 | 4 |
-| Luna Vukoja | 3,5 | 8 |
-| Tomislav Vušak | 4,5 | 8 |
-| Andrej Krašnjak | 2 | 4 |
+U 2. juniorskoj ligi, među 20 ekipa, naša je ekipa osvojila 4. mjesto. Većinu su postave činili kadeti, kojima je ovo bio prvi juniorski nastup, a pokazali su da se mogu ravnopravno nositi s mnogo iskusnijim protivnicima.
 
-Borna je na prvoj ploči imao pet pobjeda, dva remija i jedan poraz i bio je druga najbolja prva ploča lige. Lovro ima 10 godina i ligu je završio neporažen, s dvije pobjede i dva remija.
+Sastav ekipe:
 
-Na pojedinačnom juniorskom prvenstvu Hrvatske Luna je bila 7. među juniorkama do 19 godina. Borna je sa 6 bodova iz 9 partija zauzeo 10. mjesto među juniorima, iako je još kadet.
+- Borna Mihoković
+- Lovro Lisjak
+- Luna Vukoja
+- Tomislav Vušak
+- Andrej Krašnjak
+
+Iako je posljednje kolo odlučivalo o medalji, naši su mladi šahisti završili tik do postolja.
+
+Istaknuti pojedinačni rezultati:
+
+- Borna Mihoković (1. ploča) – 5 pobjeda, 2 remija, 1 poraz, druga najbolja prva ploča lige
+- Lovro Lisjak (10 god.) – neporažen: 2 pobjede i 2 remija
+- Luna Vukoja – 3,5/8
+- Tomislav Vušak – 4,5/8
+- Andrej Krašnjak – 2/4
+
+## Pojedinačna juniorska prvenstva
+
+Na pojedinačnom juniorskom prvenstvu Hrvatske:
+
+- Luna Vukoja – 7. mjesto u konkurenciji juniorki do 19 godina
+- Borna Mihoković – 10. mjesto (6/9) u konkurenciji juniora, iako je još kadet

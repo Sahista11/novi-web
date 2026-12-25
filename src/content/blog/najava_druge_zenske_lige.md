@@ -1,6 +1,6 @@
 ---
 title: "Ženska ekipa Končara u studenome igra Drugu hrvatsku ligu"
-description: "Druga hrvatska šahovska liga za žene igra se od 13. do 16. studenoga 2025. u Križevcima. Končar nastupa s pet igračica i cilja na Prvu ligu."
+description: "Druga hrvatska šahovska liga za žene igra se od 13. do 16. studenoga 2025. u Križevcima. Končar nastupa s ciljem plasmana u viši rang."
 author: ruza-purkic
 date: 2025-10-24
 featured: false
@@ -9,16 +9,16 @@ imageAlt: "Šahistice za pločama u turnirskoj dvorani, u prvom planu sudački s
 imageCaption: "Fotografija je s Kupa Hrvatske za žene 2025."
 ---
 
-Od 13. do 16. studenoga 2025. u Križevcima se igra Druga hrvatska šahovska liga za žene. Nastupamo i mi, a cilj nam je plasman u viši rang.
+Druga hrvatska šahovska liga za žene održat će se od 13. do 16. studenoga 2025. u Križevcima, a među ekipama koje će se boriti za plasman u viši rang nalazi se i ŠK Končar.
 
-Za Končar će igrati:
+Naše igračice nastupit će u sastavu:
 
-| Igračica | Titula ili kategorija |
-| --- | --- |
-| Ema Walter | WFM |
-| Ruža Purkić | MK |
-| Luna Vukoja | MK |
-| Ana Vuljanić | I |
-| Sara Karlušić | II |
+- Ema Walter, WFM
+- Ruža Purkić, MK
+- Luna Vukoja, MK
+- Ana Vuljanić, I
+- Sara Karlušić, II
 
-Ženska ekipa Končara postoji od prošle, 2024. godine, a osnovana je pod vodstvom kapetanice Ruže Purkić. Ponosni smo što smo prepoznali potrebu za novom, mladom ženskom ekipom i što tako pridonosimo razvoju ženskog šaha u Hrvatskoj. Voljeli bismo da nam se u klubu pridruži još igračica.
+Ženska ekipa ŠK Končar osnovana je 2024. godine, pod vodstvom kapetanice Ruže Purkić.
+
+Ponosni smo što smo prepoznali potrebu za novom, mladom ženskom šahovskom ekipom i time pridonijeli razvoju ženskog šaha u Hrvatskoj.
