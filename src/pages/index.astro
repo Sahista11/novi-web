@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import Members from '../components/Members.astro';
+import Photo from '../components/Photo.astro';
+import PostBoard from '../components/PostBoard.astro';
+import hero from '../assets/site/hero.webp';
+import { getPosts, isLogo } from '../lib/blog';
+import { site } from '../lib/site';
+
+const featured = (await getPosts()).filter((post) => post.data.featured && !isLogo(post)).slice(0, 5);
+
+const day = (date: string) => {
+  const text = new Date(date).toLocaleDateString('hr-HR', { dateStyle: 'full', timeZone: 'UTC' });
+  return text[0].toUpperCase() + text.slice(1);
+};
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const club = {
+  '@type': 'SportsClub',
+  '@id': absolute('/#klub'),
+  name: site.name,
+  alternateName: 'ŠK Končar',
+  url: absolute('/'),
+  logo: absolute('/icons/icon-512.png'),
+  image: absolute('/og.jpg'),
+  description: site.description,
+  foundingDate: '1945',
+  sport: 'Chess',
+  email: site.email,
+  telephone: site.tel,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.ulica,
+    postalCode: site.postanskiBroj,
+    addressLocality: site.grad,
+    addressCountry: 'HR',
+  },
+  sameAs: Object.values(site.social),
+};
+---
+
+<Base
+  title="Šah klub Končar | Šahovski klub u Zagrebu"
+  description={site.description}
+  jsonLd={[club, { '@type': 'WebSite', name: site.name, url: absolute('/'), inLanguage: 'hr' }]}
+>
+  <section class="hero">
+    <Photo src={hero} sizes="(min-width: 90em) 1440px, 100vw" quality={75} priority />
+    <div class="wrap">
+      <h1>Šah klub <span>Končar</span></h1>
+      <p class="lead">
+        Šahovski klub u Zagrebu s tradicijom dugom više od 80 godina. Mjesto gdje se <strong>igra i trenira</strong> šah.
+        Započni svoje šahovsko putovanje!
+      </p>
+      <a class="button" href="/kontakt/">Pridruži nam se</a>
+    </div>
+  </section>
+
+  <section class="wrap section halves first">
+    <div>
+      <h2>Aktivnosti u klubu</h2>
+      <p class="lead">
+        Kod nas možeš pronaći treninge za djecu i odrasle, <a href="/blog/zimski-turnir-skole-saha/">dječje turnire</a>,{' '}
+        <a href="/blog/sahovski-turniri-za-rekreativne-igrace/">turnire za rekreativne igrače</a> i turnire za
+        natjecatelje. Želiš li odigrati nekoliko partija u opuštenoj atmosferi ili napredovati u šahu, u Šah klubu Končar
+        pronaći ćeš svoje mjesto.
+      </p>
+    </div>
+    <div>
+      <h2>Raspored aktivnosti</h2>
+      <ul class="schedule" role="list">
+        <li><a href="/treninzi-za-djecu/">Treninzi za djecu</a> {site.djeca.dani}</li>
+        <li><a href="/treninzi-za-odrasle/">Treninzi za odrasle</a> {site.odrasli.dani}</li>
+        <li><a href="/kontakt/">Prijave u Školu šaha</a> {site.prijave}</li>
+        {site.dogadanja.map(({ naziv, datum }) => <li data-date={datum}><span>{naziv}</span> {day(datum)}</li>)}
+      </ul>
+      {/* An event leaves the list the day after it takes place, without a new build. */}
+      <script is:inline>
+        document.querySelectorAll('[data-date]').forEach(function (item) {
+          if (item.dataset.date < new Date().toISOString().slice(0, 10)) item.remove();
+        });
+      </script>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="heading">Naši članovi u brojkama</h2>
+    <Members />
+  </section>
+
+  <section class="wrap section">
+    <div class="heading">
+      <h2>Izdvojeno s našeg bloga</h2>
+      <a href="/blog/">Svi članci</a>
+    </div>
+    <PostBoard posts={featured} lead heading="h3" />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  /* On phones the knight stands under the text, pulled in from the right side of the photo. */
+  .hero > :global(picture > img) {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: max(150vw, 34rem);
+    max-width: none;
+    transform: translateX(-64%);
+  }
+
+  .hero .wrap {
+    position: relative;
+    padding-block: 2.5rem clamp(17rem, 78vw, 26rem);
+  }
+
+  .hero h1 {
+    font-size: min(var(--display), 17vw);
+    line-height: 1.02;
+  }
+
+  .hero span {
+    display: block;
+    color: var(--blue);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .hero .lead {
+    max-width: 26rem;
+    margin-block: 1.5rem;
+    color: var(--strong);
+  }
+
+  @media (min-width: 48em) {
+    .hero {
+      min-height: min(44rem, 62vw);
+    }
+
+    /* On screens wider than the photo its sides fade into the black background. */
+    .hero > :global(picture > img) {
+      --fade: clamp(0px, 50vw - 45rem, 14rem);
+      width: 100%;
+      height: 100%;
+      max-width: 90rem;
+      transform: translateX(-50%);
+      object-fit: cover;
+      object-position: 50% 100%;
+      mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    }
+
+    .hero .wrap {
+      padding-block: 2.5rem;
+    }
+  }
+
+  /* Keeps the text clear of the knight. */
+  @media (min-width: 48em) and (max-width: 59.99em) {
+    .hero .lead {
+      max-width: 21rem;
+    }
+  }
+
+  .first {
+    padding-top: var(--space);
+  }
+
+  .halves h2 {
+    margin-bottom: 1rem;
+  }
+
+  .schedule {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .schedule :is(a, span) {
+    display: block;
+    padding-top: 0.75rem;
+    width: fit-content;
+    font-size: var(--medium);
+    line-height: 1.45;
+  }
+
+  .schedule span {
+    color: var(--strong);
+  }
+
+  /* The first line stands level with the text beside it. */
+  .schedule li:first-child a {
+    padding-top: 0;
+  }
+</style>

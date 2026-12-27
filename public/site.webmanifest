@@ -1,0 +1,13 @@
+{
+  "name": "Šah klub Končar",
+  "short_name": "ŠK Končar",
+  "lang": "hr",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#000000",
+  "background_color": "#121212",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

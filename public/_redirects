@@ -1,0 +1,15 @@
+# Kopije stranice na Netlifyjevim adresama vode na pravu domenu
+https://vibrant-euler-372a07.netlify.app/*     https://www.sahklubkoncar.com/:splat  301!
+https://capable-pithivier-862a4c.netlify.app/* https://www.sahklubkoncar.com/:splat  301!
+# Adrese sa stare stranice
+/blog/sponzori/               /blog/sponzori-sah-kluba-koncar/   301
+/blog/ljetni-turnir-2023/     /blog/ljetni-turnir-skole-saha/    301
+/blog/zimski-turnir-2023/     /blog/zimski-turnir-skole-saha/    301
+/blog/skupstina/              /blog/skupstina_24/                301
+# Stara numeracija: /blog/1/ je bila druga stranica
+/blog/1/                      /blog/                             301
+/sitemap.xml                  /sitemap-index.xml                 301!
+/img/apple-touch-icon.png     /apple-touch-icon.png              301
+/img/favicon.ico              /favicon.ico                       301
+/img/android-chrome-192x192.png  /icons/icon-192.png             301
+/img/android-chrome-512x512.png  /icons/icon-512.png             301

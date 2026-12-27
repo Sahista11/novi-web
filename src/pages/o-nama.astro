@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import rooms from '../assets/site/klupske-prostorije.jpg';
+import history from '../assets/site/prostorije-kluba-60e.jpg';
+---
+
+<Base
+  title="O nama"
+  description="Šah klub Končar neprofitna je udruga iz Zagreba, osnovana 1945. Natječemo se u kadetskoj i seniorskoj konkurenciji te vodimo školu šaha za djecu i odrasle."
+  heading="O Šah klubu Končar"
+  lead="Šah klub Končar djeluje u obliku udruge i neprofitne organizacije."
+>
+  <div class="wrap section halves">
+    <div class="prose">
+      <h2>Klub danas</h2>
+      <p>
+        Klub se aktivno natječe u kadetskim i seniorskim natjecanjima. U novijoj povijesti kluba najznačajniji su rezultati
+        višestruko osvajanje Kupa Grada Zagreba u seniorskoj konkurenciji i pojedinačni rezultati naših kadeta na
+        prvenstvima Hrvatske: prvo mjesto u kategoriji do 8 godina i četvrto mjesto u kategoriji do 9 godina.
+      </p>
+      <p>
+        Najveće napore ulažemo u organizaciju aktivnosti u klubu: <a href="/treninzi-za-djecu/">treninge za djecu i
+        mlade</a>, <a href="/treninzi-za-odrasle/">treninge za odrasle</a>, turnire za natjecatelje,{' '}
+        <a href="/blog/sahovski-turniri-za-rekreativne-igrace/">otvorene rekreativne turnire</a> i turnire za djecu. Sve
+        članove potičemo na igranje šahovskih turnira i pritom im pružamo svu potrebnu podršku i pomoć.
+      </p>
+      <p>
+        Zahvaljujemo našem <a href="/blog/sponzori-sah-kluba-koncar/">sponzoru</a>, tvrtki Končar – Elektroindustrija
+        d.d., bez koje ne bismo mogli kontinuirano održavati navedene aktivnosti.
+      </p>
+    </div>
+    <Photo src={rooms} alt="Klupske prostorije: dva duga niza stolova s postavljenim šahovskim pločama" sizes="(min-width: 56em) 35rem, 94vw" priority />
+  </div>
+
+  <div class="wrap section values">
+    <section class="field">
+      <h2>Misija</h2>
+      <p>Svim zainteresiranima pružiti mjesto na kojem mogu igrati i učiti šah. Obogatiti zagrebački i hrvatski šah.</p>
+    </section>
+    <section class="field dark">
+      <h2>Vizija</h2>
+      <p>
+        Kontinuiranim radom unaprijediti klub te nastaviti biti jedan od najistaknutijih klubova na hrvatskoj šahovskoj
+        sceni.
+      </p>
+    </section>
+    <section class="field">
+      <h2>Vrijednosti</h2>
+      <p>Članovi = klub. Vežu nas strast prema šahu, dobrobit svih članova, otvorenost prema novome i razvoj kluba.</p>
+    </section>
+  </div>
+
+  <figure class="wrap">
+    <div class="scan">
+      <Photo
+        src={history}
+        alt="Crno-bijela fotografija klupskih prostorija: muškarci u bijelim košuljama igraju šah za stolovima uz prozore"
+        sizes="(min-width: 78em) 72rem, 94vw"
+      />
+    </div>
+    <figcaption>Klupske prostorije 1960-ih. Zaposlenici Končara igraju šah.</figcaption>
+  </figure>
+
+  <div class="wrap section halves past">
+    <h2>Povijest kluba</h2>
+    <div class="prose">
+      <p>
+        Šah klub Končar osnovan je 1945., a službeno registriran 25. siječnja 1949. godine. Kroz svoju bogatu povijest
+        osvojio je brojna odličja, među ostalim prva mjesta na Radničkim prvenstvima Jugoslavije, Kupovima maršala Tita i
+        Šahovskim festivalima. Organizirao je i brojne šahovske manifestacije kojima su prisustvovali hrvatski
+        i svjetski šahovski prvaci Vasilij Smislov i Mihail Talj.
+      </p>
+      <p>
+        Klub ima i dugu povijest treniranja mlađih naraštaja te suradnje s odgojno-obrazovnim institucijama i društvenom
+        zajednicom. Brojni šahovski majstori, osvajači kadetskih i juniorskih prvenstava, liga i kupova, potekli su
+        upravo iz Šah kluba Končar. Danas su ti majstori ugledni akademski građani i svoje znanje prenose novim
+        generacijama. To nas i ne čudi jer je kvalitetan rad s mladima oduvijek bio temelj kluba. Cilj je takvog rada
+        odgovorna i društveno aktivna osoba koja doprinosi zajednici.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .values {
+    display: grid;
+  }
+
+  .past {
+    padding-top: 2.5rem;
+  }
+
+  /* The scan has torn edges and a colour cast; the crop and the filter leave them out. */
+  .scan {
+    overflow: clip;
+  }
+
+  .scan :global(img) {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 50% 45%;
+    filter: grayscale(1);
+    transform: scale(1.09);
+  }
+
+  @media (min-width: 48em) {
+    .values {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

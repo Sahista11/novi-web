@@ -1,0 +1,47 @@
+{
+  "obavijest": {
+    "prikazi": true,
+    "naslov": "Klub je promijenio lokaciju.",
+    "tekst": "Nova adresa je {adresa}, a ulaz je s istočne strane."
+  },
+  "email": "sah.klub@koncar.hr",
+  "mobitel": "099 5020 933",
+  "mobitelOsoba": "Bruno Erenda, trener",
+  "ulica": "Fallerovo šetalište 20",
+  "postanskiBroj": "10000",
+  "grad": "Zagreb",
+  "ulaz": "ulaz s istočne strane",
+  "oib": "17776411638",
+  "registarskiBroj": "21001057",
+  "iban": "HR9623900011198000232",
+  "facebook": "https://www.facebook.com/SahklubKoncar",
+  "instagram": "https://www.instagram.com/sahklubkoncar/",
+  "prijave": "Za sezonu 2026./2027.",
+  "dogadanja": [{ "naziv": "Klupska skupština i novogodišnji turnir", "datum": "2026-12-28" }],
+  "clanovi": {
+    "kadeti": 60,
+    "natjecatelji": 30,
+    "rekreativci": 20,
+    "ukupno": 125
+  },
+  "djeca": {
+    "dob": "Za djecu koja imaju 6 ili više godina.",
+    "dani": "Ponedjeljkom, utorkom i četvrtkom",
+    "termini": [
+      { "dan": "Ponedjeljak", "vrijeme": "18:40–19:40", "grupa": "Početna" },
+      { "dan": "Ponedjeljak", "vrijeme": "19:45–21:00", "grupa": "Napredna" },
+      { "dan": "Utorak", "vrijeme": "18:40–19:40", "grupa": "Srednja" },
+      { "dan": "Utorak", "vrijeme": "19:45–21:00", "grupa": "Napredna" },
+      { "dan": "Četvrtak", "vrijeme": "18:40–19:40", "grupa": "Početna i srednja" }
+    ],
+    "clanarine": [
+      { "naziv": "Jedan trening tjedno", "iznos": 30 },
+      { "naziv": "Dva treninga tjedno", "iznos": 45 }
+    ]
+  },
+  "odrasli": {
+    "dani": "Četvrtkom od 19:30 do 21:00",
+    "termini": [{ "dan": "Četvrtak", "vrijeme": "19:30–21:00" }],
+    "clanarine": [{ "naziv": "Članarina", "iznos": 40 }]
+  }
+}

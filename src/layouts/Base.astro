@@ -1,0 +1,149 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The visible page title, for pages that don't bring their own. */
+  heading?: string;
+  lead?: string;
+  /** Share image. Pages without one use the club's default. */
+  og?: { src: string; alt: string; width: number; height: number };
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, heading, lead, type = 'website', noindex, jsonLd = [] } = Astro.props;
+const { og = { src: '/og.jpg', alt: 'Bijeli skakač na šahovskoj ploči i logotip Šah kluba Končar', width: 1200, height: 630 } } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const social = {
+  site_name: site.name,
+  locale: 'hr_HR',
+  type,
+  title,
+  description,
+  url: canonical,
+  image: new URL(og.src, Astro.site).href,
+  'image:width': og.width,
+  'image:height': og.height,
+  'image:alt': og.alt,
+};
+// Chromium browsers prepare the page behind a link while it is being pressed or pointed at, so it opens instantly.
+const prerender = { where: { href_matches: '/*' }, eagerness: 'moderate' };
+---
+
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title.includes(site.name) ? title : `${title} | ${site.name}`}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <Font cssVariable="--font" preload />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: blog`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {Object.entries(social).map(([name, content]) => <meta property={`og:${name}`} content={String(content)} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    {
+      jsonLd.map((data) => (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}
+        />
+      ))
+    }
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [prerender] })} />
+
+    {/* Opening an article: its preview photo and the article photo get the same transition name, so one grows into
+        the other. Has to run before the first frame, so it is inline. Browsers without the API ignore it. */}
+    <script is:inline>
+      function morph(event, otherUrl, leaving) {
+        var transition = event.viewTransition;
+        if (!transition || !otherUrl) return;
+        var link = 'main li:has(a[href="' + new URL(otherUrl).pathname + '"]) [data-photo]';
+        var preview = document.querySelector(link);
+        var main = document.querySelector('[data-post] [data-photo]');
+        var photo = leaving ? preview || main : main || preview;
+        function name(value) {
+          if (photo) photo.style.viewTransitionName = value;
+        }
+        name('post-photo');
+        // A skipped transition (background tab, fast second click) rejects; that is not an error.
+        transition.ready.catch(function () {});
+        transition.finished.then(name.bind(null, ''), name.bind(null, ''));
+      }
+      addEventListener('pageswap', function (event) {
+        morph(event, event.activation && event.activation.entry.url, true);
+      });
+      addEventListener('pagereveal', function (event) {
+        var from = window.navigation && navigation.activation && navigation.activation.from;
+        morph(event, from && from.url, false);
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+    {
+      site.notice && (
+        <aside class="notice" aria-label="Obavijest">
+          <p class="wrap">
+            <b>{site.obavijest.naslov}</b> {site.notice}
+          </p>
+        </aside>
+      )
+    }
+    <Header />
+    <main id="sadrzaj" tabindex="-1">
+      {
+        heading && (
+          <header class="wrap page-title">
+            <h1>{heading}</h1>
+            {lead && <p class="lead">{lead}</p>}
+          </header>
+        )
+      }
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    z-index: 1;
+    padding: 0.75rem 1.5rem;
+    transform: translateY(-110%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  .skip,
+  .notice {
+    background: var(--blue-light);
+    color: var(--black);
+    font-size: var(--small);
+    line-height: 1.4;
+  }
+
+  .notice p {
+    padding-block: 0.5rem;
+  }
+</style>

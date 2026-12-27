@@ -1,0 +1,178 @@
+---
+import Logo from '../assets/site/logo.svg';
+import { nav } from '../lib/site';
+
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Šah klub Končar, naslovnica"><Logo width="72" height="72" aria-hidden="true" /></a>
+
+    <button class="toggle" type="button" popovertarget="izbornik" aria-label="Otvori izbornik">
+      <svg width="28" height="28" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 7h22M3 14h22M3 21h22"></path></svg>
+    </button>
+
+    <nav id="izbornik" class="menu" popover aria-label="Glavni izbornik">
+      <button class="toggle close" type="button" popovertarget="izbornik" aria-label="Zatvori izbornik">
+        <svg width="28" height="28" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l18 18M23 5L5 23"></path></svg>
+      </button>
+      <ul role="list">
+        {
+          Object.entries({ Naslovnica: '/', ...nav }).map(([label, href]) => (
+            <li>
+              <a href={href} aria-current={current(href)}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const close = () => document.getElementById('izbornik')?.hidePopover?.();
+  // Rotating a tablet can switch to the desktop layout while the panel is open.
+  matchMedia('(min-width: 60em)').addEventListener('change', close);
+  // The back button restores the page as it was left; don't restore it with the menu open.
+  addEventListener('pageshow', close);
+</script>
+
+<style>
+  .site-header {
+    background: var(--black);
+    view-transition-name: site-header;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 5.5rem;
+  }
+
+  .logo {
+    margin-left: -0.75rem;
+  }
+
+  /* Desktops, and browsers from before the Popover API (iOS 16 and older): a plain row of links. */
+  .menu {
+    all: unset;
+  }
+
+  .menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .menu a {
+    display: block;
+    padding-block: 0.75rem;
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .menu a[aria-current] {
+    color: var(--strong);
+    text-decoration: underline var(--blue) 3px;
+    text-underline-offset: 0.5em;
+  }
+
+  .toggle {
+    display: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-right: -0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--blue);
+    cursor: pointer;
+  }
+
+  @media (min-width: 60em) {
+    li:first-child {
+      display: none;
+    }
+  }
+
+  /* Phones and tablets: a panel from the right, as on the old site, but keyboard and
+     screen-reader friendly. It is a native popover, so it opens without waiting for JavaScript. */
+  @supports selector(:popover-open) {
+    @media (max-width: 59.99em) {
+      .toggle {
+        display: grid;
+      }
+
+      .menu {
+        position: fixed;
+        inset: 0 0 0 auto;
+        box-sizing: border-box;
+        width: min(22rem, 86vw);
+        padding: 1rem var(--gutter) 2.5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--black);
+      }
+
+      .menu:not(:popover-open) {
+        display: none;
+        transform: translateX(100%);
+      }
+
+      .menu::backdrop {
+        background: rgb(0 0 0 / 0.65);
+      }
+
+      .menu:not(:popover-open)::backdrop {
+        opacity: 0;
+      }
+
+      .close {
+        margin: 0 -0.75rem 1.5rem auto;
+      }
+
+      .menu ul {
+        display: block;
+      }
+
+      .menu a {
+        font-size: var(--large);
+      }
+
+      .menu a[aria-current] {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      :global(html:has(#izbornik:popover-open)) {
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 59.99em) and (prefers-reduced-motion: no-preference) {
+      .menu,
+      .menu::backdrop {
+        transition: 240ms cubic-bezier(0.2, 0, 0, 1) allow-discrete;
+        transition-property: transform, opacity, display, overlay;
+      }
+
+      @starting-style {
+        .menu:popover-open {
+          transform: translateX(100%);
+        }
+
+        .menu:popover-open::backdrop {
+          opacity: 0;
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import Training from '../layouts/Training.astro';
+import { site } from '../lib/site';
+---
+
+<Training
+  heading="Šahovski treninzi za odrasle"
+  lead={`Rekreativni treninzi za sve koji žele naučiti igrati šah ili poboljšati svoje znanje. ${site.odrasli.dani}.`}
+  title="Šahovski treninzi za odrasle u Zagrebu"
+  description={`Škola šaha i rekreativni treninzi za odrasle u Zagrebu. ${site.odrasli.dani}. Pridruži nam se, odigraj koju partiju i nauči nešto novo.`}
+  program={site.odrasli}
+>
+  <h2>O treninzima</h2>
+  <p>
+    Rekreativni treninzi za odrasle namijenjeni su i onima koji tek žele naučiti igrati šah i onima koji žele poboljšati
+    svoje šahovsko znanje, a svi mogu pronaći društvo s kojim će odigrati nekoliko partija šaha. Naši su članovi najčešće studenti i mlađi zaposleni ljudi koji su počeli
+    igrati šah u tinejdžerskoj ili odrasloj dobi.
+  </p>
+
+  <h2>Izgled treninga</h2>
+  <p>
+    Trening ima dva dijela. U prvom obrađujemo određenu temu, na primjer otvaranja, središnjicu, završnicu ili
+    analizu partija. U drugom dijelu članovi međusobno igraju slobodne partije, uz povratne informacije trenera i
+    drugih članova. Svakom članu pristupamo individualno i pomažemo mu u šahovskom napretku.
+  </p>
+
+  <Fragment slot="faq">
+    <details>
+      <summary>Je li nužno šahovsko predznanje?</summary>
+      <p>
+        Većina naših polaznika dolazi s određenim predznanjem, ali to nije uvjet. Treninge prilagođavamo tako da ih svi
+        mogu pratiti. Trener će ti dati smjernice u kojem smjeru razvijati svoje
+        znanje i preporučiti potrebne materijale. Interaktivne lekcije možeš pronaći na <a href="https://lichess.org/learn#/">besplatnoj platformi
+        otvorenog koda Lichess</a>.
+      </p>
+    </details>
+    <details>
+      <summary>Što je uključeno u članarinu?</summary>
+      <p>
+        U cijenu mjesečne klupske članarine uključene su sve aktivnosti u klubu i, za sve natjecatelje, godišnja
+        registracija pri Hrvatskom šahovskom savezu. Klub potiče i rekreativne igrače da igraju turnire, pa im za
+        određene turnire pomaže plaćanjem kotizacije.
+      </p>
+    </details>
+  </Fragment>
+</Training>
