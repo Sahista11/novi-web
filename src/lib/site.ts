@@ -22,7 +22,7 @@ export const site = {
   address: `${klub.ulica}, ${town}, ${klub.ulaz}`,
   mapUrl: map,
   mapEmbed: `${map}&z=16&hl=hr&output=embed`,
-  social: { Facebook: klub.facebook, Instagram: klub.instagram },
+  social: { Facebook: klub.facebook, Instagram: klub.instagram, LinkedIn: klub.linkedin },
   notice: klub.obavijest.prikazi && klub.obavijest.tekst.replace('{adresa}', klub.ulica),
 };
 
