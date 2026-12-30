@@ -83,7 +83,7 @@ const groups = termini.some(({ grupa }) => grupa);
     margin-top: 1.5rem;
   }
 
-  @media (min-width: 22rem) {
+  @media (min-width: 20rem) {
     td:not(:nth-child(3)) {
       white-space: nowrap;
     }
@@ -103,8 +103,16 @@ const groups = termini.some(({ grupa }) => grupa);
     margin-block: 1.5rem 0.75rem;
   }
 
+  /* Phones: edge to edge, so its text lines up with the text above and the timetable has room for one line per training. */
+  @media (max-width: 47.99em) {
+    aside {
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+    }
+  }
+
   /* Tablets: the timetable on the left, everything else beside it. */
-  @media (min-width: 44em) and (max-width: 65.99em) {
+  @media (min-width: 48em) and (max-width: 65.99em) {
     aside {
       display: grid;
       grid-template-columns: 1fr 1fr;
